@@ -29,3 +29,37 @@ jobs:
 
       - name: Test
         run: go test -v ./...
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: 'go.mod'
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Install GoReleaser
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          distribution: goreleaser
+          version: latest
+          install-only: true
+
+      - name: Build and run images
+        run: |
+          for arch in amd64 arm64; do
+            mkdir -p "ctx/linux/$arch"
+            GOOS=linux GOARCH="$arch" goreleaser build --snapshot --clean --single-target \
+              --output "ctx/linux/$arch/meinberg_ltos_exporter"
+            docker buildx build --platform "linux/$arch" --load -t "smoke:$arch" -f Dockerfile ctx
+            docker run --rm --platform "linux/$arch" "smoke:$arch" --version
+          done
