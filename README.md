@@ -34,6 +34,7 @@ The exporter has been tested with the following Meinberg LTOS devices:
 
 ```sh
 docker run --rm -p 10123:10123 \
+  --read-only --cap-drop=ALL --security-opt no-new-privileges \
   -e MEINBERG_LTOS_EXPORTER_TARGET=https://<device> \
   -e MEINBERG_LTOS_EXPORTER_AUTH_USER=<user> \
   -e MEINBERG_LTOS_EXPORTER_AUTH_PASS=<password> \
