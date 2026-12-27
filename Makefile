@@ -3,7 +3,7 @@ AUTH_PASS    ?=
 FILE         ?= tests/testdata/m600-gps.json
 NEXT_VERSION := $(shell svu next --v0 --always)
 
-.PHONY: build run test-certs mock-api release test lint vet clean
+.PHONY: build run test-certs mock-api release test fuzz lint vet clean
 
 build:
 	go build -o meinberg_ltos_exporter .
@@ -26,6 +26,15 @@ release:
 
 test:
 	go test -race -cover -v ./...
+
+# go test -fuzz takes one fuzz test at a time. A failing input lands in the
+# package's testdata/fuzz: add it to tests/testdata/fuzz with the fix, as a
+# regression test.
+FUZZTIME ?= 30s
+
+fuzz:
+	go test -run '^$$' -fuzz '^FuzzDecodeStatus$$' -fuzztime $(FUZZTIME) ./pkg/ltosapi
+	go test -run '^$$' -fuzz '^FuzzCollect$$' -fuzztime $(FUZZTIME) ./pkg/collector
 
 lint:
 	golangci-lint run ./...

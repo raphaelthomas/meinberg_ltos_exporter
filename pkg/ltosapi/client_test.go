@@ -1,12 +1,15 @@
 package ltosapi
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -384,5 +387,32 @@ func TestNewClient_DisablesInsecureSkipVerifyWhenRequested(t *testing.T) {
 	}
 	if transport.TLSClientConfig.InsecureSkipVerify {
 		t.Fatal("expected InsecureSkipVerify=false")
+	}
+}
+
+// decodeStatus returns a response or an error, never both or neither.
+func FuzzDecodeStatus(f *testing.F) {
+	addFuzzSeeds(f)
+	f.Add([]byte(`{}`))
+	f.Add([]byte(`null`))
+	f.Fuzz(func(t *testing.T, body []byte) {
+		data, err := decodeStatus(bytes.NewReader(body))
+		if (data == nil) == (err == nil) {
+			t.Errorf("decodeStatus(%q) = %v, %v", body, data, err)
+		}
+	})
+}
+
+func addFuzzSeeds(f *testing.F) {
+	files, err := filepath.Glob("../../tests/testdata/fuzz/*.json")
+	if err != nil || len(files) == 0 {
+		f.Fatalf("no fuzz seeds: %v", err)
+	}
+	for _, file := range files {
+		body, err := os.ReadFile(file)
+		if err != nil {
+			f.Fatal(err)
+		}
+		f.Add(body)
 	}
 }
