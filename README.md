@@ -4,6 +4,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/raphaelthomas/meinberg_ltos_exporter)](https://github.com/raphaelthomas/meinberg_ltos_exporter/releases/latest)
 [![License](https://img.shields.io/github/license/raphaelthomas/meinberg_ltos_exporter)](https://github.com/raphaelthomas/meinberg_ltos_exporter/blob/main/LICENSE)
 [![CI](https://github.com/raphaelthomas/meinberg_ltos_exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/raphaelthomas/meinberg_ltos_exporter/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/raphaelthomas/meinberg_ltos_exporter/badge)](https://scorecard.dev/viewer/?uri=github.com/raphaelthomas/meinberg_ltos_exporter)
 
 Prometheus exporter `meinberg_ltos_exporter` is designed for Meinberg devices
 running LTOS. It retrieves the status of a device via its REST API and exposes
