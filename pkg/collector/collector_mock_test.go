@@ -2,13 +2,17 @@ package collector_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/prometheus/client_golang/prometheus"
 	"github.com/raphaelthomas/meinberg_ltos_exporter/pkg/collector"
 	"github.com/raphaelthomas/meinberg_ltos_exporter/pkg/ltosapi"
 	"github.com/raphaelthomas/meinberg_ltos_exporter/pkg/ltosapi/models"
@@ -306,5 +310,35 @@ func TestCollect_SlotModuleWithoutInfo(t *testing.T) {
 		if _, ok := metrics[name]; ok {
 			t.Errorf("did not expect %s for a module without info", name)
 		}
+	}
+}
+
+// Any status response that decodes is collected without a panic.
+func FuzzCollect(f *testing.F) {
+	addFuzzSeeds(f)
+	f.Add([]byte(`{}`))
+	f.Fuzz(func(t *testing.T, body []byte) {
+		var resp models.StatusResponse
+		if err := json.Unmarshal(body, &resp); err != nil {
+			return
+		}
+		mock := &mockFetcher{target: "https://device.example.com", response: &resp}
+		reg := prometheus.NewPedanticRegistry()
+		reg.MustRegister(collector.NewCollector(allEnabledConfig(), mock, slog.New(slog.DiscardHandler)))
+		_, _ = reg.Gather()
+	})
+}
+
+func addFuzzSeeds(f *testing.F) {
+	files, err := filepath.Glob("../../tests/testdata/fuzz/*.json")
+	if err != nil || len(files) == 0 {
+		f.Fatalf("no fuzz seeds: %v", err)
+	}
+	for _, file := range files {
+		body, err := os.ReadFile(file)
+		if err != nil {
+			f.Fatal(err)
+		}
+		f.Add(body)
 	}
 }
