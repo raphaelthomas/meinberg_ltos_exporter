@@ -21,7 +21,7 @@ release:
 	@echo "Current version: $(shell svu current)"
 	@echo "Next version:    $(NEXT_VERSION)"
 	@read -p "Press enter to confirm release or Ctrl+C to cancel"
-	git tag -a $(NEXT_VERSION) -m "Release $(NEXT_VERSION)"
+	git tag -s $(NEXT_VERSION) -m "Release $(NEXT_VERSION)"
 	git push origin $(NEXT_VERSION)
 
 test:
