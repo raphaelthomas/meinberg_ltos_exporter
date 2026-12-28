@@ -1,0 +1,2381 @@
+{
+  "system-information": {
+    "API Version": "LANTIME REST API V17.01.008",
+    "version": "fw_7.08.015",
+    "serial-number": "000000000001",
+    "hostname": "m1000-gps.time.example.com",
+    "time-stamp": "2026-12-28T14:40:02",
+    "model": "M1000"
+  },
+  "data": {
+    "object-id": "status",
+    "rest-api": {
+      "api-version": "17.01.008"
+    },
+    "system": {
+      "uptime": 72400175.3,
+      "current-time": "2026-12-28T14:39:43.213755696 UTC",
+      "current-time-iso": "2026-12-28T14:39:43.213Z",
+      "cpuload": "0.23 0.21 0.14 1/90 18256",
+      "memory": "1961704 kB total memory, 1785864 kB free (91 %)",
+      "position": "46.951083, 7.438632",
+      "last-position-update": "",
+      "last-config-change": 72398376,
+      "sync-status": {
+        "reference": "clk1-gps",
+        "ref-type": "gps",
+        "clock-idx": 0,
+        "osc-type": "ocxo-dhq",
+        "est-time-quality": "less-than-100ns",
+        "leapsecond-announced": false,
+        "leapsecond-date": "",
+        "clock-status": {
+          "clock": "synchronized",
+          "oscillator": "warmed-up",
+          "antenna": "connected"
+        },
+        "holdover-status": {
+          "time-offset": 0,
+          "time-elapsed": 0,
+          "tfom-out": 3
+        }
+      },
+      "front-leds": {
+        "led-ref-time": {
+          "current-color": "green",
+          "current-state": true,
+          "current-mode": "permanent",
+          "last-color": "green",
+          "last-state": true,
+          "last-mode": "permanent"
+        },
+        "led-time-service": {
+          "current-color": "green",
+          "current-state": true,
+          "current-mode": "permanent",
+          "last-color": "green",
+          "last-state": true,
+          "last-mode": "permanent"
+        },
+        "led-network": {
+          "current-color": "green",
+          "current-state": true,
+          "current-mode": "permanent",
+          "last-color": "green",
+          "last-state": true,
+          "last-mode": "permanent"
+        },
+        "led-alarm": {
+          "current-color": "none",
+          "current-state": false,
+          "current-mode": "permanent",
+          "last-color": "none",
+          "last-state": false,
+          "last-mode": "permanent"
+        }
+      },
+      "storage": [
+        {
+          "object-id": "rootfs",
+          "size": 976348,
+          "used": 35624,
+          "available": 940724,
+          "used-percent": 4,
+          "mountpoint": "/"
+        },
+        {
+          "object-id": "var",
+          "size": 524288,
+          "used": 9328,
+          "available": 514960,
+          "used-percent": 2,
+          "mountpoint": "/var"
+        },
+        {
+          "object-id": "tmp",
+          "size": 131072,
+          "used": 4,
+          "available": 131068,
+          "used-percent": 1,
+          "mountpoint": "/tmp"
+        },
+        {
+          "object-id": "www",
+          "size": 262144,
+          "used": 848,
+          "available": 261296,
+          "used-percent": 1,
+          "mountpoint": "/www"
+        },
+        {
+          "object-id": "dev_mmcblk1p7",
+          "size": 3209252,
+          "used": 1222948,
+          "available": 1824564,
+          "used-percent": 41,
+          "mountpoint": "/data"
+        },
+        {
+          "object-id": "dev_mmcblk1p5",
+          "size": 390944,
+          "used": 287424,
+          "available": 103520,
+          "used-percent": 74,
+          "mountpoint": "/mnt/flash"
+        },
+        {
+          "object-id": "upload",
+          "size": 131072,
+          "used": 0,
+          "available": 131072,
+          "used-percent": 0,
+          "mountpoint": "/mnt/upload"
+        }
+      ],
+      "power": {
+        "total-power-supplies": 2,
+        "current-power-supplies": 2,
+        "max-power-available": 100,
+        "current-power-consumption": 30.9,
+        "power-available": 69.1,
+        "redundancy-available": true,
+        "redundancy-power": 50,
+        "consumption-exceed-limit": 0,
+        "number-consumer": 8,
+        "supplies": [
+          {
+            "object-id": "psu1",
+            "available": true
+          },
+          {
+            "object-id": "psu2",
+            "available": true
+          },
+          {
+            "object-id": "psu3",
+            "available": false
+          },
+          {
+            "object-id": "psu4",
+            "available": false
+          }
+        ],
+        "consumers": [
+          {
+            "object-id": "consumer0",
+            "type": "none",
+            "name1": "Backplane",
+            "name2": "",
+            "consumption": 0.7
+          },
+          {
+            "object-id": "consumer1",
+            "type": "none",
+            "name1": "Power Supplies",
+            "name2": "",
+            "consumption": 3
+          },
+          {
+            "object-id": "consumer2",
+            "type": "none",
+            "name1": "Display",
+            "name2": "",
+            "consumption": 1.2
+          },
+          {
+            "object-id": "consumer3",
+            "type": "none",
+            "name1": "FCU",
+            "name2": "",
+            "consumption": 0.3
+          },
+          {
+            "object-id": "consumer4",
+            "type": "ref",
+            "name1": "GPS182 with OCXO-DHQ",
+            "name2": "",
+            "consumption": 11.7
+          },
+          {
+            "object-id": "consumer5",
+            "type": "cpu",
+            "name1": "Q7ATOM",
+            "name2": "",
+            "consumption": 4.5
+          },
+          {
+            "object-id": "consumer6",
+            "type": "hps",
+            "name1": "HPS100",
+            "name2": "",
+            "consumption": 6
+          },
+          {
+            "object-id": "consumer7",
+            "type": "lne",
+            "name1": "LNE_GB",
+            "name2": "",
+            "consumption": 3.5
+          }
+        ]
+      },
+      "firmware": {
+        "running": "fw_7.08.015",
+        "selected": "fw_7.08.015",
+        "fwimage": "firmware-7.08.015--x86",
+        "firmware": [
+          {
+            "object-id": "fw_7.08.015",
+            "version": "7.08.15",
+            "type": "Compressed"
+          },
+          {
+            "object-id": "fw_7.08.010",
+            "version": "7.08.10",
+            "type": "Compressed"
+          },
+          {
+            "object-id": "osv",
+            "version": "7.08.6",
+            "type": "Standard"
+          }
+        ],
+        "update": {
+          "update-in-progress": false,
+          "update-progress": 0,
+          "last-update-successful": true,
+          "last-update-started": "2024-09-11T14:31:29",
+          "last-update-ended": "2024-09-11T14:32:17",
+          "last-update-error": "none"
+        },
+        "packages": [
+          {
+            "object-id": "bird",
+            "version": "7.5.3"
+          },
+          {
+            "object-id": "cli",
+            "version": "7.8.446"
+          },
+          {
+            "object-id": "data",
+            "version": "no version information"
+          },
+          {
+            "object-id": "himem",
+            "version": "6.0.3"
+          },
+          {
+            "object-id": "iec61850",
+            "version": "7.7.191"
+          },
+          {
+            "object-id": "ims",
+            "version": "7.5.3"
+          },
+          {
+            "object-id": "lantime",
+            "version": "7.8.373"
+          },
+          {
+            "object-id": "lptp",
+            "version": "7.8.5"
+          },
+          {
+            "object-id": "ltmgmt",
+            "version": "7.8.30"
+          },
+          {
+            "object-id": "manuals",
+            "version": "7.8.3"
+          },
+          {
+            "object-id": "network",
+            "version": "7.8.128"
+          },
+          {
+            "object-id": "ntp",
+            "version": "7.8.43"
+          },
+          {
+            "object-id": "nts",
+            "version": "7.8.17"
+          },
+          {
+            "object-id": "ptp2",
+            "version": "7.7.4"
+          },
+          {
+            "object-id": "snmp",
+            "version": "7.8.44"
+          },
+          {
+            "object-id": "ssh",
+            "version": "7.8.24"
+          },
+          {
+            "object-id": "syncmon",
+            "version": "7.8.93"
+          },
+          {
+            "object-id": "system",
+            "version": "7.8.125"
+          },
+          {
+            "object-id": "web",
+            "version": "7.8.268"
+          }
+        ]
+      }
+    },
+    "notification": {
+      "events": [
+        {
+          "object-id": "normal-operation",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2024-09-28T11:06:24"
+        },
+        {
+          "object-id": "ntp-not-sync",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "ntp-sync",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2024-09-11T14:33:21"
+        },
+        {
+          "object-id": "ntp-stopped",
+          "type": "critical",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "ntp-offset-limit-exceeded",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "ntp-offset-limit-ok",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "system-reboot",
+          "type": "action",
+          "triggered": 0,
+          "last-triggered": "2024-09-11T14:32:32"
+        },
+        {
+          "object-id": "refclock-1-not-responding",
+          "type": "critical",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "refclock-1-not-sync",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "2024-09-28T15:59:06"
+        },
+        {
+          "object-id": "refclock-1-sync",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2024-09-28T15:59:16"
+        },
+        {
+          "object-id": "antenna-faulty",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "2025-10-08T12:03:45"
+        },
+        {
+          "object-id": "antenna-reconnect",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2026-12-11T02:46:04"
+        },
+        {
+          "object-id": "antenna-short-circuit",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "2026-12-11T02:15:18"
+        },
+        {
+          "object-id": "device-configuration-changed",
+          "type": "action",
+          "triggered": 0,
+          "last-triggered": "2026-12-01T17:26:56"
+        },
+        {
+          "object-id": "leapsecond-announced",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "power-supply-failure",
+          "type": "critical",
+          "triggered": 0,
+          "last-triggered": "2026-10-23T15:59:29"
+        },
+        {
+          "object-id": "power-supply-ok",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2026-10-23T16:46:58"
+        },
+        {
+          "object-id": "power-consumption-overload",
+          "type": "critical",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "power-consumption-ok",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2024-09-11T14:32:20"
+        },
+        {
+          "object-id": "power-redundancy-not-guaranteed",
+          "type": "warning",
+          "triggered": 0,
+          "last-triggered": "2026-10-23T15:59:27"
+        },
+        {
+          "object-id": "power-redundancy-avail",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2026-10-23T16:46:58"
+        },
+        {
+          "object-id": "sync-monitor",
+          "type": "action",
+          "triggered": 0,
+          "last-triggered": "2026-12-11T01:39:03"
+        },
+        {
+          "object-id": "sync-monitor-alert",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "2026-12-11T01:39:03"
+        },
+        {
+          "object-id": "sync-monitor-ok",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2026-12-11T02:47:19"
+        },
+        {
+          "object-id": "mrs-limit-exceed",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "mrs-source-no-signal",
+          "type": "warning",
+          "triggered": 0,
+          "last-triggered": "2026-12-11T01:38:59"
+        },
+        {
+          "object-id": "mrs-source-signal-detected",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2026-12-11T02:46:09"
+        },
+        {
+          "object-id": "selected-mrs-source-changed",
+          "type": "action",
+          "triggered": 0,
+          "last-triggered": "2026-12-11T02:46:09"
+        },
+        {
+          "object-id": "mrs-source-invalid",
+          "type": "warning",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "mrs-source-ok",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "network-link-down",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "network-link-up",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2024-09-11T14:32:04"
+        },
+        {
+          "object-id": "ptp-link-down",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "2025-09-20T07:37:57"
+        },
+        {
+          "object-id": "ptp-link-up",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2025-09-20T07:47:13"
+        },
+        {
+          "object-id": "ptp-state-changed",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2025-09-20T07:47:15"
+        },
+        {
+          "object-id": "ptp-error",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "low-system-resources",
+          "type": "warning",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "sufficient-system-resources",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "fan-failure",
+          "type": "critical",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "fan-ok",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2024-09-11T14:32:03"
+        },
+        {
+          "object-id": "https-certificate-expired",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "https-certificate-expire-warning",
+          "type": "warning",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "self-signed-https-certificate-in-use",
+          "type": "warning",
+          "triggered": 1,
+          "last-triggered": "2024-09-11T14:32:48"
+        },
+        {
+          "object-id": "oscillator-adjusted",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2025-10-07T05:24:48"
+        },
+        {
+          "object-id": "oscillator-not-adjusted",
+          "type": "warning",
+          "triggered": 0,
+          "last-triggered": "2025-10-07T05:14:45"
+        },
+        {
+          "object-id": "cluster-master-changed",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "cluster-falseticker-detected",
+          "type": "warning",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "cluster-falseticker-cleared",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "ims-error",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "2026-10-23T15:59:29"
+        },
+        {
+          "object-id": "ims-ok",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2026-10-23T16:46:58"
+        },
+        {
+          "object-id": "trusted-source-ok",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "trusted-source-error",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "sync-e-input-quality-level-changed",
+          "type": "info",
+          "triggered": 1,
+          "last-triggered": "2024-09-11T14:32:33"
+        },
+        {
+          "object-id": "ims-port-error",
+          "type": "error",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "ims-port-ok",
+          "type": "info",
+          "triggered": 0,
+          "last-triggered": "never"
+        },
+        {
+          "object-id": "faillock-user-banned",
+          "type": "action",
+          "triggered": 0,
+          "last-triggered": "never"
+        }
+      ]
+    },
+    "network": {
+      "ports": [
+        {
+          "object-id": "lan0",
+          "port-available": true,
+          "duplex": "full",
+          "operstate": true,
+          "speed": "1000",
+          "mac-address": "00:00:5e:00:53:01",
+          "link": true,
+          "slot-id": 7,
+          "slot-name": "cpu",
+          "port-id": 0,
+          "card-name": "ims-c15g2"
+        },
+        {
+          "object-id": "lan1",
+          "port-available": true,
+          "duplex": "-",
+          "operstate": false,
+          "speed": "-",
+          "mac-address": "00:00:5e:00:53:02",
+          "link": false,
+          "slot-id": 7,
+          "slot-name": "cpu",
+          "port-id": 1,
+          "card-name": "ims-c15g2"
+        },
+        {
+          "object-id": "lan2",
+          "port-available": true,
+          "duplex": "-",
+          "operstate": false,
+          "speed": "-",
+          "mac-address": "00:00:5e:00:53:03",
+          "link": false,
+          "slot-id": 12,
+          "slot-name": "io1",
+          "port-id": 0,
+          "card-name": "lne_gb"
+        },
+        {
+          "object-id": "lan3",
+          "port-available": true,
+          "duplex": "-",
+          "operstate": false,
+          "speed": "-",
+          "mac-address": "00:00:5e:00:53:04",
+          "link": false,
+          "slot-id": 12,
+          "slot-name": "io1",
+          "port-id": 1,
+          "card-name": "lne_gb"
+        },
+        {
+          "object-id": "lan4",
+          "port-available": true,
+          "duplex": "-",
+          "operstate": false,
+          "speed": "-",
+          "mac-address": "00:00:5e:00:53:05",
+          "link": false,
+          "slot-id": 12,
+          "slot-name": "io1",
+          "port-id": 2,
+          "card-name": "lne_gb"
+        },
+        {
+          "object-id": "lan5",
+          "port-available": true,
+          "duplex": "-",
+          "operstate": false,
+          "speed": "-",
+          "mac-address": "00:00:5e:00:53:06",
+          "link": false,
+          "slot-id": 12,
+          "slot-name": "io1",
+          "port-id": 3,
+          "card-name": "lne_gb"
+        }
+      ],
+      "interfaces": [
+        {
+          "object-id": "vif0",
+          "ifname": "lan0:0",
+          "addresses": [
+            {
+              "object-id": "ipv4-static",
+              "iftype": "static",
+              "addresstype": "ipv4",
+              "subnet": "255.255.254.0",
+              "address": "192.0.2.123"
+            }
+          ],
+          "cluster": {
+            "ipv4": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            },
+            "ipv6": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            }
+          }
+        },
+        {
+          "object-id": "vif1",
+          "ifname": "lan1:1",
+          "addresses": [],
+          "cluster": {
+            "ipv4": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            },
+            "ipv6": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            }
+          }
+        },
+        {
+          "object-id": "vif2",
+          "ifname": "lan2:2",
+          "addresses": [],
+          "cluster": {
+            "ipv4": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            },
+            "ipv6": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            }
+          }
+        },
+        {
+          "object-id": "vif3",
+          "ifname": "lan3:3",
+          "addresses": [],
+          "cluster": {
+            "ipv4": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            },
+            "ipv6": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            }
+          }
+        },
+        {
+          "object-id": "vif4",
+          "ifname": "lan0:4",
+          "addresses": [
+            {
+              "object-id": "ipv4-static",
+              "iftype": "static",
+              "addresstype": "ipv4",
+              "subnet": "255.255.255.255",
+              "address": "192.0.2.124"
+            }
+          ],
+          "cluster": {
+            "ipv4": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            },
+            "ipv6": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            }
+          }
+        },
+        {
+          "object-id": "vif5",
+          "ifname": "lan0:5",
+          "addresses": [
+            {
+              "object-id": "ipv4-static",
+              "iftype": "static",
+              "addresstype": "ipv4",
+              "subnet": "255.255.255.255",
+              "address": "192.0.2.125"
+            }
+          ],
+          "cluster": {
+            "ipv4": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            },
+            "ipv6": {
+              "enabled": false,
+              "timestamp": "",
+              "cluster-ip": "",
+              "communication-ip": "",
+              "port-state": "",
+              "master-serial": "",
+              "master-ip": "",
+              "master-priority": 0,
+              "clock-class": "",
+              "clock-status": "",
+              "ntp-status": "unknown",
+              "reconfig-state": "currently-none"
+            }
+          }
+        }
+      ]
+    },
+    "services": {
+      "network": {
+        "daytime": {
+          "running": false
+        },
+        "ftp": {
+          "running": false
+        },
+        "telnet": {
+          "running": false
+        },
+        "time": {
+          "running": false
+        },
+        "mbgdevman": {
+          "running": false
+        },
+        "webshell": {
+          "running": false
+        },
+        "ssh": {
+          "running": true
+        },
+        "ntp": {
+          "running": true
+        },
+        "http": {
+          "running": true
+        },
+        "https": {
+          "running": true
+        },
+        "snmp": {
+          "running": true
+        },
+        "mms": {
+          "running": false
+        },
+        "ptp": {
+          "running": false
+        }
+      },
+      "global": {
+        "filemon": {
+          "running": true
+        },
+        "ldap": {
+          "running": false
+        },
+        "noise": {
+          "running": false
+        },
+        "serial_console": {
+          "running": true
+        },
+        "softwatch": {
+          "running": false
+        },
+        "syslog": {
+          "running": true
+        },
+        "syncteam": {
+          "running": false
+        },
+        "linkmonitor": {
+          "running": true
+        },
+        "lldp": {
+          "running": false
+        },
+        "netconfig": {
+          "running": true
+        },
+        "portauth": {
+          "running": false
+        },
+        "avahi": {
+          "running": false
+        },
+        "dbus": {
+          "running": true
+        },
+        "syncmon": {
+          "running": true
+        },
+        "bird": {
+          "running": false
+        }
+      }
+    },
+    "chassis0": {
+      "model": "M1000",
+      "serial-number": "000000000001",
+      "backplane-revision": "IMS_1U_A",
+      "firmware-image": "fw_7.08.015",
+      "slot-layout": "2,4",
+      "slots": [
+        {
+          "object-id": "pwr1",
+          "slot-id": "pwr1",
+          "slot-type": "pwr",
+          "slot-position": "0,3,1",
+          "slot-orientation": "horizontal",
+          "module": {
+            "power-available": true,
+            "power-capacity": 50,
+            "info": {
+              "model": "psu",
+              "serial-number": "",
+              "software-revision": "",
+              "firmware-image": ""
+            }
+          }
+        },
+        {
+          "object-id": "pwr2",
+          "slot-id": "pwr2",
+          "slot-type": "pwr",
+          "slot-position": "1,3,1",
+          "slot-orientation": "horizontal",
+          "module": {
+            "power-available": true,
+            "power-capacity": 50,
+            "info": {
+              "model": "psu",
+              "serial-number": "",
+              "software-revision": "",
+              "firmware-image": ""
+            }
+          }
+        },
+        {
+          "object-id": "cpu",
+          "slot-id": "cpu",
+          "slot-type": "cpu",
+          "slot-position": "1,0,1",
+          "slot-orientation": "horizontal",
+          "module": {
+            "info": {
+              "model": "ims-c15g2",
+              "serial-number": "000000000002",
+              "software-revision": "7.08.015",
+              "firmware-image": "fw_7.08.015",
+              "sensors": {
+                "temperature-1": 49
+              }
+            }
+          }
+        },
+        {
+          "object-id": "scu",
+          "slot-id": "scu",
+          "slot-type": "scu",
+          "slot-position": "-1,0,1",
+          "slot-orientation": "horizontal"
+        },
+        {
+          "object-id": "clk1",
+          "slot-id": "clk1",
+          "slot-type": "clk",
+          "slot-position": "1,1,1",
+          "slot-orientation": "horizontal",
+          "module": {
+            "info": {
+              "model": "gps182",
+              "serial-number": "000000000003",
+              "software-revision": "v2.82",
+              "sensors": {
+                "temperature-1": 43.25,
+                "temperature-2": 0,
+                "temperature-3": 0
+              }
+            },
+            "supported-string-types": [
+              {
+                "object-id": "meinberg-standard",
+                "value": 0,
+                "description": "meinberg-standard"
+              },
+              {
+                "object-id": "sat",
+                "value": 1,
+                "description": "sat"
+              },
+              {
+                "object-id": "nmea-rmc",
+                "value": 2,
+                "description": "nmea-rmc"
+              },
+              {
+                "object-id": "uni-erlangen",
+                "value": 3,
+                "description": "uni-erlangen"
+              },
+              {
+                "object-id": "computime",
+                "value": 4,
+                "description": "computime"
+              },
+              {
+                "object-id": "sysplex-1-",
+                "value": 5,
+                "description": "sysplex-1-"
+              },
+              {
+                "object-id": "meinberg-capture",
+                "value": 6,
+                "description": "meinberg-capture"
+              },
+              {
+                "object-id": "spa",
+                "value": 7,
+                "description": "spa"
+              },
+              {
+                "object-id": "racal",
+                "value": 8,
+                "description": "racal"
+              },
+              {
+                "object-id": "meinberg-gps",
+                "value": 9,
+                "description": "meinberg-gps"
+              },
+              {
+                "object-id": "nmea-gga",
+                "value": 10,
+                "description": "nmea-gga"
+              },
+              {
+                "object-id": "nmea-rmc-gga",
+                "value": 11,
+                "description": "nmea-rmc-gga"
+              },
+              {
+                "object-id": "nmea-zda",
+                "value": 12,
+                "description": "nmea-zda"
+              },
+              {
+                "object-id": "ion",
+                "value": 13,
+                "description": "ion"
+              },
+              {
+                "object-id": "ion-blanked",
+                "value": 14,
+                "description": "ion-blanked"
+              },
+              {
+                "object-id": "irig-j-1x",
+                "value": 15,
+                "description": "irig-j-1x"
+              },
+              {
+                "object-id": "6021",
+                "value": 16,
+                "description": "6021"
+              },
+              {
+                "object-id": "freelance",
+                "value": 17,
+                "description": "freelance"
+              },
+              {
+                "object-id": "nmea-gga-zda",
+                "value": 18,
+                "description": "nmea-gga-zda"
+              }
+            ],
+            "mrs": [
+              {
+                "object-id": "priority0",
+                "n-xmr-settings": 10,
+                "slot-id": 0,
+                "info": {
+                  "settings": {
+                    "bias": 0,
+                    "precision": 0,
+                    "id": {
+                      "type": "gps",
+                      "instance": 0
+                    }
+                  }
+                },
+                "status": {
+                  "mrs-status": "is-supported, is-connected, signal-available, is-master, is-locked, is-accurate, is-settled, is-phase-locked, low-jitter",
+                  "offset": 1e-09,
+                  "ssm": 0,
+                  "soc": 0,
+                  "id": {
+                    "type": "gps",
+                    "instance": 0
+                  },
+                  "mrs-flags": {
+                    "is-supported": true,
+                    "is-connected": true,
+                    "signal-available": true,
+                    "is-master": true,
+                    "is-locked": true,
+                    "is-accurate": true,
+                    "is-settled": true,
+                    "is-phase-locked": true,
+                    "num-src-exc": false,
+                    "is-external": false,
+                    "low-jitter": true,
+                    "itu-limit-violated": false,
+                    "trs-limit-violated": false,
+                    "mttf-limit-violated": false
+                  },
+                  "flags": {
+                    "mult-instc-supp": false,
+                    "is-external": false
+                  }
+                },
+                "flags": {
+                  "mrf-none-supp": true,
+                  "holdover-status-supp": true,
+                  "ext-src-info-supp": true
+                },
+                "n-inst": {
+                  "instance-gps": 1,
+                  "instance-pps": 1,
+                  "instance-tcr": 1,
+                  "instance-ntp": 1,
+                  "instance-ptp": 1,
+                  "instance-fixed-freq": 1,
+                  "instance-string-pps": 1,
+                  "instance-osc": 1
+                }
+              },
+              {
+                "object-id": "priority1",
+                "n-xmr-settings": 0,
+                "slot-id": 0,
+                "info": {
+                  "settings": {
+                    "bias": 0,
+                    "precision": 0,
+                    "id": {
+                      "type": "ntp",
+                      "instance": 0
+                    }
+                  }
+                },
+                "status": {
+                  "mrs-status": "is-supported, is-connected, signal-available, low-jitter",
+                  "offset": 1e-06,
+                  "ssm": 0,
+                  "soc": 0,
+                  "id": {
+                    "type": "ntp",
+                    "instance": 0
+                  },
+                  "mrs-flags": {
+                    "is-supported": true,
+                    "is-connected": true,
+                    "signal-available": true,
+                    "is-master": false,
+                    "is-locked": false,
+                    "is-accurate": false,
+                    "is-settled": false,
+                    "is-phase-locked": false,
+                    "num-src-exc": false,
+                    "is-external": false,
+                    "low-jitter": true,
+                    "itu-limit-violated": false,
+                    "trs-limit-violated": false,
+                    "mttf-limit-violated": false
+                  },
+                  "flags": {
+                    "mult-instc-supp": false,
+                    "is-external": false
+                  }
+                },
+                "flags": {
+                  "mrf-none-supp": false,
+                  "holdover-status-supp": false,
+                  "ext-src-info-supp": false
+                },
+                "n-inst": {}
+              },
+              {
+                "object-id": "priority2",
+                "n-xmr-settings": 0,
+                "slot-id": 0,
+                "info": {
+                  "settings": {
+                    "bias": 0,
+                    "precision": 0,
+                    "id": {
+                      "type": "osc",
+                      "instance": 0
+                    }
+                  }
+                },
+                "status": {
+                  "mrs-status": "is-supported, is-connected, signal-available, low-jitter",
+                  "offset": 0,
+                  "ssm": 0,
+                  "soc": 0,
+                  "id": {
+                    "type": "osc",
+                    "instance": 0
+                  },
+                  "mrs-flags": {
+                    "is-supported": true,
+                    "is-connected": true,
+                    "signal-available": true,
+                    "is-master": false,
+                    "is-locked": false,
+                    "is-accurate": false,
+                    "is-settled": false,
+                    "is-phase-locked": false,
+                    "num-src-exc": false,
+                    "is-external": false,
+                    "low-jitter": true,
+                    "itu-limit-violated": false,
+                    "trs-limit-violated": false,
+                    "mttf-limit-violated": false
+                  },
+                  "flags": {
+                    "mult-instc-supp": false,
+                    "is-external": false
+                  }
+                },
+                "flags": {
+                  "mrf-none-supp": false,
+                  "holdover-status-supp": false,
+                  "ext-src-info-supp": false
+                },
+                "n-inst": {}
+              }
+            ],
+            "sync-status": {
+              "clock-idx": "selected",
+              "osc-type": "ocxo-dhq",
+              "est-time-quality": "less-than-100ns",
+              "clock-status": {
+                "clock": "synchronized",
+                "oscillator": "warmed-up"
+              }
+            },
+            "gps": {
+              "ref-type": "gps",
+              "receiver-status": "synchronized",
+              "antenna": {
+                "no-antenna": false,
+                "short-circuit": false
+              },
+              "receiver": {
+                "synchronized": true,
+                "tracking": false,
+                "warm-boot": false,
+                "cold-boot": false
+              }
+            },
+            "satellites": {
+              "gps-mode": "normal-operation",
+              "good-satellites": 6,
+              "satellites-in-view": 10,
+              "position-x": 4325331.924,
+              "position-y": 564728.368,
+              "position-z": 4638460.298,
+              "latitude": 46.951083,
+              "longitude": 7.438632,
+              "altitude": 555.5,
+              "pdop": 3.03,
+              "tdop": 1.78,
+              "selected-satellites": [
+                "gps18",
+                "gps21",
+                "gps25",
+                "gps28",
+                "gps29",
+                "gps31"
+              ],
+              "gps": {
+                "gnss-type": "gps",
+                "satellite-list": [
+                  {
+                    "object-id": "gps5",
+                    "gnss-type": "gps",
+                    "svno": 5,
+                    "elevation": 12,
+                    "azimuth": 192,
+                    "doppler": -3.881,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps6",
+                    "gnss-type": "gps",
+                    "svno": 6,
+                    "elevation": 9,
+                    "azimuth": 28,
+                    "doppler": -2.62,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps10",
+                    "gnss-type": "gps",
+                    "svno": 10,
+                    "elevation": 11,
+                    "azimuth": 262,
+                    "doppler": -2.467,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps11",
+                    "gnss-type": "gps",
+                    "svno": 11,
+                    "elevation": 8,
+                    "azimuth": 33,
+                    "doppler": -3.114,
+                    "selected": true
+                  },
+                  {
+                    "object-id": "gps12",
+                    "gnss-type": "gps",
+                    "svno": 12,
+                    "elevation": 27,
+                    "azimuth": 84,
+                    "doppler": -3.044,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps13",
+                    "gnss-type": "gps",
+                    "svno": 13,
+                    "elevation": 8,
+                    "azimuth": 109,
+                    "doppler": -3.375,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps14",
+                    "gnss-type": "gps",
+                    "svno": 14,
+                    "elevation": 10,
+                    "azimuth": 51,
+                    "doppler": -3.366,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps15",
+                    "gnss-type": "gps",
+                    "svno": 15,
+                    "elevation": 10,
+                    "azimuth": 174,
+                    "doppler": -4.1,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps17",
+                    "gnss-type": "gps",
+                    "svno": 17,
+                    "elevation": 8,
+                    "azimuth": 34,
+                    "doppler": -3.225,
+                    "selected": true
+                  },
+                  {
+                    "object-id": "gps18",
+                    "gnss-type": "gps",
+                    "svno": 18,
+                    "elevation": 39,
+                    "azimuth": 162,
+                    "doppler": 2.869,
+                    "selected": true
+                  },
+                  {
+                    "object-id": "gps19",
+                    "gnss-type": "gps",
+                    "svno": 19,
+                    "elevation": 8,
+                    "azimuth": 39,
+                    "doppler": -3.301,
+                    "selected": true
+                  },
+                  {
+                    "object-id": "gps20",
+                    "gnss-type": "gps",
+                    "svno": 20,
+                    "elevation": 13,
+                    "azimuth": 155,
+                    "doppler": -3.782,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps21",
+                    "gnss-type": "gps",
+                    "svno": 21,
+                    "elevation": 9,
+                    "azimuth": 47,
+                    "doppler": 0.594,
+                    "selected": true
+                  },
+                  {
+                    "object-id": "gps22",
+                    "gnss-type": "gps",
+                    "svno": 22,
+                    "elevation": 8,
+                    "azimuth": 55,
+                    "doppler": -3.385,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps23",
+                    "gnss-type": "gps",
+                    "svno": 23,
+                    "elevation": 8,
+                    "azimuth": 239,
+                    "doppler": -3.146,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps24",
+                    "gnss-type": "gps",
+                    "svno": 24,
+                    "elevation": 13,
+                    "azimuth": 141,
+                    "doppler": -3.908,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps25",
+                    "gnss-type": "gps",
+                    "svno": 25,
+                    "elevation": 34,
+                    "azimuth": 111,
+                    "doppler": -3.02,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps28",
+                    "gnss-type": "gps",
+                    "svno": 28,
+                    "elevation": 53,
+                    "azimuth": 211,
+                    "doppler": -1.942,
+                    "selected": false
+                  },
+                  {
+                    "object-id": "gps29",
+                    "gnss-type": "gps",
+                    "svno": 29,
+                    "elevation": 66,
+                    "azimuth": 61,
+                    "doppler": -1.331,
+                    "selected": true
+                  },
+                  {
+                    "object-id": "gps31",
+                    "gnss-type": "gps",
+                    "svno": 31,
+                    "elevation": 57,
+                    "azimuth": 264,
+                    "doppler": -0.149,
+                    "selected": true
+                  },
+                  {
+                    "object-id": "gps32",
+                    "gnss-type": "gps",
+                    "svno": 32,
+                    "elevation": 14,
+                    "azimuth": 225,
+                    "doppler": -3.129,
+                    "selected": true
+                  }
+                ]
+              },
+              "gnss": {
+                "gnss-type": "gps",
+                "satellite-list": [
+                  {
+                    "object-id": "gps4",
+                    "gnss-type": "gps",
+                    "svno": 4,
+                    "cn-ratio": 34,
+                    "elevation": 11,
+                    "azimuth": 322,
+                    "pr-residual": 0,
+                    "quality": "signal-acquired",
+                    "selected": false,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "unknown",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps5",
+                    "gnss-type": "gps",
+                    "svno": 5,
+                    "cn-ratio": 32,
+                    "elevation": 12,
+                    "azimuth": 78,
+                    "pr-residual": 0,
+                    "quality": "signal-acquired",
+                    "selected": false,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "unknown",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps16",
+                    "gnss-type": "gps",
+                    "svno": 16,
+                    "cn-ratio": 32,
+                    "elevation": 9,
+                    "azimuth": 289,
+                    "pr-residual": 0,
+                    "quality": "signal-acquired",
+                    "selected": false,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "unknown",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps18",
+                    "gnss-type": "gps",
+                    "svno": 18,
+                    "cn-ratio": 43,
+                    "elevation": 39,
+                    "azimuth": 162,
+                    "pr-residual": 0,
+                    "quality": "code-carrier-locked",
+                    "selected": true,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "ephemeris",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps21",
+                    "gnss-type": "gps",
+                    "svno": 21,
+                    "cn-ratio": 40,
+                    "elevation": 9,
+                    "azimuth": 47,
+                    "pr-residual": 0,
+                    "quality": "code-carrier-locked",
+                    "selected": true,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "ephemeris",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps25",
+                    "gnss-type": "gps",
+                    "svno": 25,
+                    "cn-ratio": 47,
+                    "elevation": 34,
+                    "azimuth": 111,
+                    "pr-residual": 0,
+                    "quality": "code-carrier-locked",
+                    "selected": true,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "ephemeris",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps26",
+                    "gnss-type": "gps",
+                    "svno": 26,
+                    "cn-ratio": 33,
+                    "elevation": 48,
+                    "azimuth": 294,
+                    "pr-residual": 0,
+                    "quality": "signal-acquired",
+                    "selected": false,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "unknown",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps28",
+                    "gnss-type": "gps",
+                    "svno": 28,
+                    "cn-ratio": 46,
+                    "elevation": 53,
+                    "azimuth": 211,
+                    "pr-residual": 0,
+                    "quality": "code-carrier-locked",
+                    "selected": true,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "ephemeris",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps29",
+                    "gnss-type": "gps",
+                    "svno": 29,
+                    "cn-ratio": 41,
+                    "elevation": 66,
+                    "azimuth": 61,
+                    "pr-residual": 0,
+                    "quality": "code-carrier-locked",
+                    "selected": true,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "ephemeris",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  },
+                  {
+                    "object-id": "gps31",
+                    "gnss-type": "gps",
+                    "svno": 31,
+                    "cn-ratio": 47,
+                    "elevation": 57,
+                    "azimuth": 264,
+                    "pr-residual": 0,
+                    "quality": "code-carrier-locked",
+                    "selected": true,
+                    "health": "unknown",
+                    "diff-correction-available": false,
+                    "carrier-smoothed-pseudorange": false,
+                    "orbit-source": "ephemeris",
+                    "ephemeris-parameters-available": false,
+                    "almanac-parameters-available": false,
+                    "assistnow-offline-available": false,
+                    "assistnow-autonomous-available": false,
+                    "sbas-corrections": false,
+                    "rtcm-corrections": false,
+                    "pseudorange-corrections": false,
+                    "carrier-range-corrections": false,
+                    "range-rate-corrections": false,
+                    "in-use": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "object-id": "mri1",
+          "slot-id": "mri1",
+          "slot-type": "mri",
+          "slot-position": "1,2,1",
+          "slot-orientation": "horizontal",
+          "module": {
+            "info": {
+              "model": "hps100",
+              "serial-number": "000000000004",
+              "software-revision": "2.1.3",
+              "sensors": {
+                "temperature-1": 51.75,
+                "temperature-2": 47.25
+              }
+            },
+            "ptpv2": {
+              "instance-count": 1,
+              "performance-level": "B",
+              "unicast-clients": 256,
+              "multicast-messages": 32768,
+              "instances": [
+                {
+                  "object-id": "instance0",
+                  "network": {
+                    "net-link-mode": "1000-mbit-full-duplex",
+                    "ipv4-address": "192.0.2.126",
+                    "ipv4-netmask": "255.255.255.0",
+                    "ipv4-default-gateway": "192.0.2.1",
+                    "local-mac-address": "00:00:5e:00:53:07",
+                    "network-protocol": "udp-ipv4",
+                    "port-link": true
+                  },
+                  "global": {
+                    "grandmaster-mac": "00:00:5e:00:53:07",
+                    "delay-asymmetry": 0,
+                    "domain-number": 0,
+                    "offset-to-ref": 0,
+                    "master-offset": 0,
+                    "path-delay": 0,
+                    "gm-clock-accuracy": "less-than-100ns",
+                    "gm-clock-class": 6,
+                    "gm-clock-variance": 13056,
+                    "ptp-seconds": 1798468820,
+                    "time-source": "GPS",
+                    "timescale": "PTP (TAI)",
+                    "utc-offset": 37,
+                    "leapsecond-announced": "no",
+                    "tsu-time": "TAI:28.12.26 14:40:20.000000;",
+                    "is-slave-only": false,
+                    "priority-1": 128,
+                    "priority-2": 128,
+                    "local-clock-uuid": "00:00:5e:ef:10:00:00:01",
+                    "sync-interval": "1/1",
+                    "announce-interval": "2/1",
+                    "delay-request-interval": "1/1",
+                    "delay-mechanism": "end-to-end(e2e)",
+                    "port-state": "master"
+                  },
+                  "info": {
+                    "announce-msg-rx": 0,
+                    "announce-msg-rx-sec": 0,
+                    "announce-msg-tx": 36201534,
+                    "announce-msg-tx-sec": 0,
+                    "sync-msg-rx": 0,
+                    "sync-msg-rx-sec": 0,
+                    "sync-msg-tx": 72403068,
+                    "sync-msg-tx-sec": 1,
+                    "followup-msg-rx": 0,
+                    "followup-msg-rx-sec": 0,
+                    "followup-msg-tx": 0,
+                    "followup-msg-tx-sec": 0,
+                    "delayreq-msg-rx": 1412438374,
+                    "delayreq-msg-rx-sec": 34,
+                    "delayreq-msg-tx": 0,
+                    "delayreq-msg-tx-sec": 0,
+                    "delayresp-msg-rx": 0,
+                    "delayresp-msg-rx-sec": 0,
+                    "delayresp-msg-tx": 1412438374,
+                    "delayresp-msg-tx-sec": 34,
+                    "pdelayreq-msg-rx": 0,
+                    "pdelayreq-msg-rx-sec": 0,
+                    "pdelayreq-msg-tx": 0,
+                    "pdelayreq-msg-tx-sec": 0,
+                    "pdelayresp-msg-rx": 0,
+                    "pdelayresp-msg-rx-sec": 0,
+                    "pdelayresp-msg-tx": 0,
+                    "pdelayresp-msg-tx-sec": 0,
+                    "signalling-msg-rx": 0,
+                    "signalling-msg-rx-sec": 0,
+                    "signalling-msg-tx": 0,
+                    "signalling-msg-tx-sec": 0,
+                    "mgmnt-msg-rx": 0,
+                    "mgmnt-msg-rx-sec": 0,
+                    "mgmnt-msg-tx": 0,
+                    "mgmnt-msg-tx-sec": 0,
+                    "num-uc-clients": 0,
+                    "msg-rx-total": 1412438374,
+                    "msg-rx-total-sec": 34,
+                    "msg-tx-total": 1521042976,
+                    "msg-tx-total-sec": 35,
+                    "total-msg-sec": 69,
+                    "unicast-client-utilization": 0,
+                    "unicast-client-utilization-max": 256,
+                    "packet-engine-utilization": 35,
+                    "packet-engine-utilization-max": 32768,
+                    "number-unicastclients": 0,
+                    "uclist-updated": "2000-01-01T00:00:00",
+                    "unicastclients": []
+                  },
+                  "datasets": {
+                    "current": {
+                      "steps-removed": 0,
+                      "offset-from-master": {
+                        "scaled-nanoseconds": 0,
+                        "seconds": 0
+                      },
+                      "mean-path-delay": {
+                        "scaled-nanoseconds": 0,
+                        "seconds": 0
+                      }
+                    },
+                    "parent": {
+                      "parent-log-variance": 65535,
+                      "parent-phase-change-rate": 2147483647,
+                      "grandmaster-priority-1": 128,
+                      "grandmaster-priority-2": 128,
+                      "grandmaster-identity": "00:00:5e:ef:10:00:00:01",
+                      "parent-port-identity": {
+                        "clock-identity": "00:00:5e:ef:10:00:00:01",
+                        "port-number": 0
+                      },
+                      "flags": {
+                        "parent-stats": false
+                      },
+                      "grandmaster-clock-quality": {
+                        "clock-class": 6,
+                        "clock-accuracy": "less-than-100ns",
+                        "log-variance": 13056
+                      }
+                    },
+                    "default": {
+                      "number-ports": 1,
+                      "priority-1": 128,
+                      "priority-2": 128,
+                      "clock-identity": "00:00:5e:ef:10:00:00:01",
+                      "domain-number": 0,
+                      "flags": {
+                        "two-step": false,
+                        "slave-only": false
+                      },
+                      "clock-quality": {
+                        "clock-class": 6,
+                        "clock-accuracy": "less-than-100ns",
+                        "log-variance": 13056
+                      }
+                    },
+                    "time-properties": {
+                      "current-utc-offset": 37,
+                      "time-source": "gps",
+                      "flags": {
+                        "leap-61": false,
+                        "leap-59": false,
+                        "utc-offset-valid": true,
+                        "timescale": true,
+                        "time-traceable": true,
+                        "frequency-traceable": true
+                      }
+                    },
+                    "port": {
+                      "port-state": "master",
+                      "log-min-delay-req-interval": "1/1",
+                      "log-announce-interval": "2/1",
+                      "announce-receipt-timeout": 2,
+                      "log-sync-interval": "1/1",
+                      "delay-mechanism": "end-to-end(e2e)",
+                      "log-min-pdelay-req-interval": "1/1",
+                      "version-number": 2,
+                      "port-identity": {
+                        "clock-identity": "00:00:5e:ef:10:00:00:01",
+                        "port-number": 1
+                      },
+                      "peer-mean-path-delay": {
+                        "scaled-nanoseconds": 0,
+                        "seconds": 0
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "sync-e": {
+              "sync-e-status": true,
+              "output-ssm": "ql-prc",
+              "input-ssm": "ql-prc",
+              "gbit-link-status": "master(1000base-t)"
+            }
+          }
+        },
+        {
+          "object-id": "esi1",
+          "slot-id": "esi1",
+          "slot-type": "esi",
+          "slot-position": "0,2,1",
+          "slot-orientation": "horizontal"
+        },
+        {
+          "object-id": "io1",
+          "slot-id": "io1",
+          "slot-type": "io",
+          "slot-position": "0,0,1",
+          "slot-orientation": "horizontal",
+          "module": {
+            "info": {
+              "model": "lne_gb",
+              "serial-number": "000000000005",
+              "software-revision": "v3.03",
+              "sensors": {
+                "temperature-1": 41.25,
+                "temperature-2": 38.25
+              }
+            }
+          }
+        },
+        {
+          "object-id": "io2",
+          "slot-id": "io2",
+          "slot-type": "io",
+          "slot-position": "0,1,1",
+          "slot-orientation": "horizontal"
+        }
+      ]
+    },
+    "ntp": [
+      {
+        "object-id": "sys",
+        "association-id": 0,
+        "id": "127.0.0.1",
+        "name": "localhost",
+        "status": "0415",
+        "status-sys-leap-indicator": "none",
+        "status-sys-clock-source": "uhf-radio",
+        "status-sys-event-counter": 1,
+        "status-sys-event-code": "clock-sync",
+        "leap": "0",
+        "stratum": 1,
+        "precision": -20,
+        "rootdelay": 0,
+        "rootdisp": 0.000118,
+        "refid": "MRS",
+        "tai": 37,
+        "leapsec": "201701010000",
+        "clk-jitter": 1e-06,
+        "clk-wander": 0,
+        "expire": "202506280000"
+      },
+      {
+        "object-id": "ref_1",
+        "association-id": 44241,
+        "id": "192.0.2.6",
+        "name": "192.0.2.6",
+        "status": "901d",
+        "status-peer-configured": true,
+        "status-peer-auth-enabled": false,
+        "status-peer-auth-ok": false,
+        "status-peer-reach-ok": true,
+        "status-peer-broadcast": false,
+        "status-peer-selection": "reject",
+        "status-peer-event-counter": 1,
+        "status-peer-event-code": "popcorn",
+        "leap": "0",
+        "stratum": 1,
+        "precision": -20,
+        "rootdelay": 0,
+        "rootdisp": 0.000107,
+        "refid": "MRS",
+        "offset": 1.1e-05,
+        "delay": 0.088129,
+        "dispersion": 0.001698,
+        "reach": 0
+      },
+      {
+        "object-id": "ref_2",
+        "association-id": 44240,
+        "id": "192.0.2.7",
+        "name": "192.0.2.7",
+        "status": "9014",
+        "status-peer-configured": true,
+        "status-peer-auth-enabled": false,
+        "status-peer-auth-ok": false,
+        "status-peer-reach-ok": true,
+        "status-peer-broadcast": false,
+        "status-peer-selection": "reject",
+        "status-peer-event-counter": 1,
+        "status-peer-event-code": "reachable",
+        "leap": "0",
+        "stratum": 1,
+        "precision": -20,
+        "rootdelay": 0,
+        "rootdisp": 0.000198,
+        "refid": "MRS",
+        "offset": -1e-06,
+        "delay": 0.009196,
+        "dispersion": 0.001824,
+        "reach": 0
+      },
+      {
+        "object-id": "ref_3",
+        "association-id": 44239,
+        "id": "192.0.2.8",
+        "name": "192.0.2.8",
+        "status": "9014",
+        "status-peer-configured": true,
+        "status-peer-auth-enabled": false,
+        "status-peer-auth-ok": false,
+        "status-peer-reach-ok": true,
+        "status-peer-broadcast": false,
+        "status-peer-selection": "reject",
+        "status-peer-event-counter": 1,
+        "status-peer-event-code": "reachable",
+        "leap": "0",
+        "stratum": 1,
+        "precision": -20,
+        "rootdelay": 0,
+        "rootdisp": 0.000214,
+        "refid": "MRS",
+        "offset": 1e-05,
+        "delay": 0.070631,
+        "dispersion": 0.002322,
+        "reach": 0
+      },
+      {
+        "object-id": "ref_4",
+        "association-id": 44238,
+        "id": "192.0.2.9",
+        "name": "192.0.2.9",
+        "status": "902d",
+        "status-peer-configured": true,
+        "status-peer-auth-enabled": false,
+        "status-peer-auth-ok": false,
+        "status-peer-reach-ok": true,
+        "status-peer-broadcast": false,
+        "status-peer-selection": "reject",
+        "status-peer-event-counter": 2,
+        "status-peer-event-code": "popcorn",
+        "leap": "0",
+        "stratum": 1,
+        "precision": -20,
+        "rootdelay": 0,
+        "rootdisp": 0.000107,
+        "refid": "MRS",
+        "offset": 2e-06,
+        "delay": 0.000112,
+        "dispersion": 0.001893,
+        "reach": 0
+      },
+      {
+        "object-id": "ref_5",
+        "association-id": 44237,
+        "id": "127.127.8.0",
+        "name": "127.127.8.0",
+        "status": "972b",
+        "status-peer-configured": true,
+        "status-peer-auth-enabled": false,
+        "status-peer-auth-ok": false,
+        "status-peer-reach-ok": true,
+        "status-peer-broadcast": false,
+        "status-peer-selection": "pps-peer",
+        "status-peer-event-counter": 2,
+        "status-peer-event-code": "clock-event",
+        "leap": "0",
+        "stratum": 0,
+        "precision": -20,
+        "rootdelay": 0,
+        "rootdisp": 0,
+        "refid": "MRS",
+        "offset": 0,
+        "delay": 0,
+        "dispersion": 0.000117,
+        "reach": 0
+      }
+    ],
+    "syncmon": {
+      "last-updated": "2026-12-28T14:39:41",
+      "nodes": []
+    },
+    "syncteam": {
+      "operational-mode": "disabled",
+      "time-quality": "unknown",
+      "leapsecond-state": "no-leapsecond",
+      "current-tfom": 15,
+      "team-members": 0,
+      "online-members": 0,
+      "offline-members": 0,
+      "reference": {
+        "current-team-master": "unknown",
+        "current-team-reference": "unknown"
+      },
+      "members": []
+    },
+    "chassis-xhe": [
+      {
+        "object-id": "clk1",
+        "xhe-info": {
+          "status": "unknown",
+          "osc-type": 0,
+          "features": 0,
+          "software-revision": "v0.00",
+          "xhe-id": "",
+          "rub-id": "",
+          "comstat": {
+            "xhe-type": false,
+            "xhe-features": false,
+            "software-revision": false,
+            "hxe-id": false,
+            "rub-id": false
+          }
+        },
+        "xhe-sys-status": {
+          "status": {
+            "voltage-overrange": false,
+            "low-voltage": false,
+            "generic-cell-error": false,
+            "low-temperature": false,
+            "overheated": false,
+            "pps-lock": true,
+            "ppl-enabled": false,
+            "pps-input-signal": true
+          },
+          "comstat": {
+            "status": false,
+            "temperature": false
+          },
+          "temperature-sensors": {
+            "chassis": 0,
+            "xtal": 0,
+            "cell": 0,
+            "lamp": 0
+          }
+        },
+        "xhe-psu-status": {
+          "status": "unknown",
+          "comstat": {
+            "status": false,
+            "alarm-status": false
+          },
+          "psu-status": {
+            "psu1": "ok",
+            "psu2": "ok"
+          },
+          "alarms": {
+            "alarm-led": false
+          }
+        }
+      }
+    ]
+  },
+  "changes": {
+    "pending-changes": 0
+  },
+  "links": {
+    "self": "https://localhost/api/status"
+  }
+}
