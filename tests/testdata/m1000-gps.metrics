@@ -1,0 +1,245 @@
+# HELP meinberg_ltos_api_http_status_code HTTP status code of the Meinberg LTOS device API response, absent if no response arrived
+# TYPE meinberg_ltos_api_http_status_code gauge
+meinberg_ltos_api_http_status_code{target="http://localhost"} 200
+
+# HELP meinberg_ltos_api_reachable Whether the Meinberg LTOS device API returned an HTTP response, with any status code (1 = yes, 0 = no)
+# TYPE meinberg_ltos_api_reachable gauge
+meinberg_ltos_api_reachable{target="http://localhost"} 1
+
+# HELP meinberg_ltos_build_info Meinberg device build information as labels (e.g., API version, firmware version, firmware architecture, host)
+# TYPE meinberg_ltos_build_info gauge
+meinberg_ltos_build_info{api_version="17.01.008",firmware_arch="-x86",firmware_version="7.08.015",host="m1000-gps.time.example.com",target="http://localhost"} 1
+
+# HELP meinberg_ltos_clock_estimated_time_quality_seconds Estimated upper bound in seconds on the time quality of the clock
+# TYPE meinberg_ltos_clock_estimated_time_quality_seconds gauge
+meinberg_ltos_clock_estimated_time_quality_seconds{clock_id="clk1",host="m1000-gps.time.example.com"} 1e-07
+
+# HELP meinberg_ltos_clock_info Meinberg clock module information as labels (model, serial number, software revision, oscillator type)
+# TYPE meinberg_ltos_clock_info gauge
+meinberg_ltos_clock_info{clock_id="clk1",host="m1000-gps.time.example.com",model="gps182",oscillator_type="ocxo-dhq",serial_number="000000000003",software_revision="v2.82"} 1
+
+# HELP meinberg_ltos_clock_oscillator_warmed_up Meinberg clock oscillator warmed up status (1 = warmed up, 0 = not warmed up)
+# TYPE meinberg_ltos_clock_oscillator_warmed_up gauge
+meinberg_ltos_clock_oscillator_warmed_up{clock_id="clk1",host="m1000-gps.time.example.com"} 1
+
+# HELP meinberg_ltos_clock_receiver_gnss_altitude_meters Meinberg GNSS receiver altitude
+# TYPE meinberg_ltos_clock_receiver_gnss_altitude_meters gauge
+meinberg_ltos_clock_receiver_gnss_altitude_meters{clock_id="clk1",host="m1000-gps.time.example.com"} 555.5
+
+# HELP meinberg_ltos_clock_receiver_gnss_latitude_degrees Meinberg GNSS receiver latitude
+# TYPE meinberg_ltos_clock_receiver_gnss_latitude_degrees gauge
+meinberg_ltos_clock_receiver_gnss_latitude_degrees{clock_id="clk1",host="m1000-gps.time.example.com"} 46.951083
+
+# HELP meinberg_ltos_clock_receiver_gnss_longitude_degrees Meinberg GNSS receiver longitude
+# TYPE meinberg_ltos_clock_receiver_gnss_longitude_degrees gauge
+meinberg_ltos_clock_receiver_gnss_longitude_degrees{clock_id="clk1",host="m1000-gps.time.example.com"} 7.438632
+
+# HELP meinberg_ltos_clock_receiver_gnss_satellites_good Number of good satellites for the GNSS receiver
+# TYPE meinberg_ltos_clock_receiver_gnss_satellites_good gauge
+meinberg_ltos_clock_receiver_gnss_satellites_good{clock_id="clk1",host="m1000-gps.time.example.com"} 6
+
+# HELP meinberg_ltos_clock_receiver_gnss_satellites_in_view Number of satellites (theoretically) in view of the GNSS receiver
+# TYPE meinberg_ltos_clock_receiver_gnss_satellites_in_view gauge
+meinberg_ltos_clock_receiver_gnss_satellites_in_view{clock_id="clk1",host="m1000-gps.time.example.com"} 10
+
+# HELP meinberg_ltos_clock_synchronized Meinberg clock synchronization status (1 = synchronized, 0 = not synchronized)
+# TYPE meinberg_ltos_clock_synchronized gauge
+meinberg_ltos_clock_synchronized{clock_id="clk1",host="m1000-gps.time.example.com"} 1
+
+# HELP meinberg_ltos_network_port_info Network port information as labels
+# TYPE meinberg_ltos_network_port_info gauge
+meinberg_ltos_network_port_info{card_name="ims-c15g2",duplex="full",host="m1000-gps.time.example.com",mac_address="00:00:5e:00:53:01",port="lan0",speed="1000"} 1
+
+# HELP meinberg_ltos_network_port_up Network port link status (1 = up, 0 = down)
+# TYPE meinberg_ltos_network_port_up gauge
+meinberg_ltos_network_port_up{host="m1000-gps.time.example.com",port="lan0"} 1
+meinberg_ltos_network_port_up{host="m1000-gps.time.example.com",port="lan1"} 0
+meinberg_ltos_network_port_up{host="m1000-gps.time.example.com",port="lan2"} 0
+meinberg_ltos_network_port_up{host="m1000-gps.time.example.com",port="lan3"} 0
+meinberg_ltos_network_port_up{host="m1000-gps.time.example.com",port="lan4"} 0
+meinberg_ltos_network_port_up{host="m1000-gps.time.example.com",port="lan5"} 0
+
+# HELP meinberg_ltos_notification_last_triggered_seconds When an event last occurred as seconds since UNIX epoch (0 if never triggered)
+# TYPE meinberg_ltos_notification_last_triggered_seconds gauge
+meinberg_ltos_notification_last_triggered_seconds{event="antenna-faulty",host="m1000-gps.time.example.com",type="error"} 1.759925025e+09
+meinberg_ltos_notification_last_triggered_seconds{event="antenna-reconnect",host="m1000-gps.time.example.com",type="info"} 1.796957164e+09
+meinberg_ltos_notification_last_triggered_seconds{event="antenna-short-circuit",host="m1000-gps.time.example.com",type="error"} 1.796955318e+09
+meinberg_ltos_notification_last_triggered_seconds{event="cluster-falseticker-cleared",host="m1000-gps.time.example.com",type="info"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="cluster-falseticker-detected",host="m1000-gps.time.example.com",type="warning"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="cluster-master-changed",host="m1000-gps.time.example.com",type="info"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="device-configuration-changed",host="m1000-gps.time.example.com",type="action"} 1.796146016e+09
+meinberg_ltos_notification_last_triggered_seconds{event="faillock-user-banned",host="m1000-gps.time.example.com",type="action"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="fan-failure",host="m1000-gps.time.example.com",type="critical"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="fan-ok",host="m1000-gps.time.example.com",type="info"} 1.726065123e+09
+meinberg_ltos_notification_last_triggered_seconds{event="https-certificate-expire-warning",host="m1000-gps.time.example.com",type="warning"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="https-certificate-expired",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="ims-error",host="m1000-gps.time.example.com",type="error"} 1.792771169e+09
+meinberg_ltos_notification_last_triggered_seconds{event="ims-ok",host="m1000-gps.time.example.com",type="info"} 1.792774018e+09
+meinberg_ltos_notification_last_triggered_seconds{event="ims-port-error",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="ims-port-ok",host="m1000-gps.time.example.com",type="info"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="leapsecond-announced",host="m1000-gps.time.example.com",type="info"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="low-system-resources",host="m1000-gps.time.example.com",type="warning"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="mrs-limit-exceed",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="mrs-source-invalid",host="m1000-gps.time.example.com",type="warning"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="mrs-source-no-signal",host="m1000-gps.time.example.com",type="warning"} 1.796953139e+09
+meinberg_ltos_notification_last_triggered_seconds{event="mrs-source-ok",host="m1000-gps.time.example.com",type="info"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="mrs-source-signal-detected",host="m1000-gps.time.example.com",type="info"} 1.796957169e+09
+meinberg_ltos_notification_last_triggered_seconds{event="network-link-down",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="network-link-up",host="m1000-gps.time.example.com",type="info"} 1.726065124e+09
+meinberg_ltos_notification_last_triggered_seconds{event="normal-operation",host="m1000-gps.time.example.com",type="info"} 1.727521584e+09
+meinberg_ltos_notification_last_triggered_seconds{event="ntp-not-sync",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="ntp-offset-limit-exceeded",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="ntp-offset-limit-ok",host="m1000-gps.time.example.com",type="info"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="ntp-stopped",host="m1000-gps.time.example.com",type="critical"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="ntp-sync",host="m1000-gps.time.example.com",type="info"} 1.726065201e+09
+meinberg_ltos_notification_last_triggered_seconds{event="oscillator-adjusted",host="m1000-gps.time.example.com",type="info"} 1.759814688e+09
+meinberg_ltos_notification_last_triggered_seconds{event="oscillator-not-adjusted",host="m1000-gps.time.example.com",type="warning"} 1.759814085e+09
+meinberg_ltos_notification_last_triggered_seconds{event="power-consumption-ok",host="m1000-gps.time.example.com",type="info"} 1.72606514e+09
+meinberg_ltos_notification_last_triggered_seconds{event="power-consumption-overload",host="m1000-gps.time.example.com",type="critical"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="power-redundancy-avail",host="m1000-gps.time.example.com",type="info"} 1.792774018e+09
+meinberg_ltos_notification_last_triggered_seconds{event="power-redundancy-not-guaranteed",host="m1000-gps.time.example.com",type="warning"} 1.792771167e+09
+meinberg_ltos_notification_last_triggered_seconds{event="power-supply-failure",host="m1000-gps.time.example.com",type="critical"} 1.792771169e+09
+meinberg_ltos_notification_last_triggered_seconds{event="power-supply-ok",host="m1000-gps.time.example.com",type="info"} 1.792774018e+09
+meinberg_ltos_notification_last_triggered_seconds{event="ptp-error",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="ptp-link-down",host="m1000-gps.time.example.com",type="error"} 1.758353877e+09
+meinberg_ltos_notification_last_triggered_seconds{event="ptp-link-up",host="m1000-gps.time.example.com",type="info"} 1.758354433e+09
+meinberg_ltos_notification_last_triggered_seconds{event="ptp-state-changed",host="m1000-gps.time.example.com",type="info"} 1.758354435e+09
+meinberg_ltos_notification_last_triggered_seconds{event="refclock-1-not-responding",host="m1000-gps.time.example.com",type="critical"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="refclock-1-not-sync",host="m1000-gps.time.example.com",type="error"} 1.727539146e+09
+meinberg_ltos_notification_last_triggered_seconds{event="refclock-1-sync",host="m1000-gps.time.example.com",type="info"} 1.727539156e+09
+meinberg_ltos_notification_last_triggered_seconds{event="selected-mrs-source-changed",host="m1000-gps.time.example.com",type="action"} 1.796957169e+09
+meinberg_ltos_notification_last_triggered_seconds{event="self-signed-https-certificate-in-use",host="m1000-gps.time.example.com",type="warning"} 1.726065168e+09
+meinberg_ltos_notification_last_triggered_seconds{event="sufficient-system-resources",host="m1000-gps.time.example.com",type="info"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="sync-e-input-quality-level-changed",host="m1000-gps.time.example.com",type="info"} 1.726065153e+09
+meinberg_ltos_notification_last_triggered_seconds{event="sync-monitor",host="m1000-gps.time.example.com",type="action"} 1.796953143e+09
+meinberg_ltos_notification_last_triggered_seconds{event="sync-monitor-alert",host="m1000-gps.time.example.com",type="error"} 1.796953143e+09
+meinberg_ltos_notification_last_triggered_seconds{event="sync-monitor-ok",host="m1000-gps.time.example.com",type="info"} 1.796957239e+09
+meinberg_ltos_notification_last_triggered_seconds{event="system-reboot",host="m1000-gps.time.example.com",type="action"} 1.726065152e+09
+meinberg_ltos_notification_last_triggered_seconds{event="trusted-source-error",host="m1000-gps.time.example.com",type="error"} 0
+meinberg_ltos_notification_last_triggered_seconds{event="trusted-source-ok",host="m1000-gps.time.example.com",type="info"} 0
+
+# HELP meinberg_ltos_ntp_peer_delay_seconds Meinberg NTP peer delay in seconds
+# TYPE meinberg_ltos_ntp_peer_delay_seconds gauge
+meinberg_ltos_ntp_peer_delay_seconds{host="m1000-gps.time.example.com",peer_address="127.127.8.0",peer_name="ref_5",refid="MRS"} 0
+meinberg_ltos_ntp_peer_delay_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.6",peer_name="ref_1",refid="MRS"} 0.088129
+meinberg_ltos_ntp_peer_delay_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.7",peer_name="ref_2",refid="MRS"} 0.009196
+meinberg_ltos_ntp_peer_delay_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.8",peer_name="ref_3",refid="MRS"} 0.070631
+meinberg_ltos_ntp_peer_delay_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.9",peer_name="ref_4",refid="MRS"} 0.000112
+
+# HELP meinberg_ltos_ntp_peer_dispersion_seconds Meinberg NTP peer dispersion in seconds
+# TYPE meinberg_ltos_ntp_peer_dispersion_seconds gauge
+meinberg_ltos_ntp_peer_dispersion_seconds{host="m1000-gps.time.example.com",peer_address="127.127.8.0",peer_name="ref_5",refid="MRS"} 0.000117
+meinberg_ltos_ntp_peer_dispersion_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.6",peer_name="ref_1",refid="MRS"} 0.001698
+meinberg_ltos_ntp_peer_dispersion_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.7",peer_name="ref_2",refid="MRS"} 0.001824
+meinberg_ltos_ntp_peer_dispersion_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.8",peer_name="ref_3",refid="MRS"} 0.002322
+meinberg_ltos_ntp_peer_dispersion_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.9",peer_name="ref_4",refid="MRS"} 0.001893
+
+# HELP meinberg_ltos_ntp_peer_leap_indicator Meinberg NTP peer leap indicator (0 = no warning, 1 = last minute has 61 seconds, 2 = last minute has 59 seconds, 3 = unknown)
+# TYPE meinberg_ltos_ntp_peer_leap_indicator gauge
+meinberg_ltos_ntp_peer_leap_indicator{host="m1000-gps.time.example.com",peer_address="127.127.8.0",peer_name="ref_5",refid="MRS"} 0
+meinberg_ltos_ntp_peer_leap_indicator{host="m1000-gps.time.example.com",peer_address="192.0.2.6",peer_name="ref_1",refid="MRS"} 0
+meinberg_ltos_ntp_peer_leap_indicator{host="m1000-gps.time.example.com",peer_address="192.0.2.7",peer_name="ref_2",refid="MRS"} 0
+meinberg_ltos_ntp_peer_leap_indicator{host="m1000-gps.time.example.com",peer_address="192.0.2.8",peer_name="ref_3",refid="MRS"} 0
+meinberg_ltos_ntp_peer_leap_indicator{host="m1000-gps.time.example.com",peer_address="192.0.2.9",peer_name="ref_4",refid="MRS"} 0
+
+# HELP meinberg_ltos_ntp_peer_offset_seconds Meinberg NTP peer offset in seconds
+# TYPE meinberg_ltos_ntp_peer_offset_seconds gauge
+meinberg_ltos_ntp_peer_offset_seconds{host="m1000-gps.time.example.com",peer_address="127.127.8.0",peer_name="ref_5",refid="MRS"} 0
+meinberg_ltos_ntp_peer_offset_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.6",peer_name="ref_1",refid="MRS"} 1.1e-05
+meinberg_ltos_ntp_peer_offset_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.7",peer_name="ref_2",refid="MRS"} -1e-06
+meinberg_ltos_ntp_peer_offset_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.8",peer_name="ref_3",refid="MRS"} 1e-05
+meinberg_ltos_ntp_peer_offset_seconds{host="m1000-gps.time.example.com",peer_address="192.0.2.9",peer_name="ref_4",refid="MRS"} 2e-06
+
+# HELP meinberg_ltos_ntp_peer_synchronized Meinberg NTP peer synchronized state (1 if synchronized, 0 otherwise)
+# TYPE meinberg_ltos_ntp_peer_synchronized gauge
+meinberg_ltos_ntp_peer_synchronized{host="m1000-gps.time.example.com",peer_address="127.127.8.0",peer_name="ref_5",refid="MRS"} 1
+meinberg_ltos_ntp_peer_synchronized{host="m1000-gps.time.example.com",peer_address="192.0.2.6",peer_name="ref_1",refid="MRS"} 1
+meinberg_ltos_ntp_peer_synchronized{host="m1000-gps.time.example.com",peer_address="192.0.2.7",peer_name="ref_2",refid="MRS"} 1
+meinberg_ltos_ntp_peer_synchronized{host="m1000-gps.time.example.com",peer_address="192.0.2.8",peer_name="ref_3",refid="MRS"} 1
+meinberg_ltos_ntp_peer_synchronized{host="m1000-gps.time.example.com",peer_address="192.0.2.9",peer_name="ref_4",refid="MRS"} 1
+
+# HELP meinberg_ltos_ntp_sys_clock_jitter_seconds Meinberg NTP clock jitter in seconds
+# TYPE meinberg_ltos_ntp_sys_clock_jitter_seconds gauge
+meinberg_ltos_ntp_sys_clock_jitter_seconds{host="m1000-gps.time.example.com",refid="MRS"} 1e-06
+
+# HELP meinberg_ltos_ntp_sys_clock_wander_seconds_per_second Meinberg NTP clock wander in seconds per second
+# TYPE meinberg_ltos_ntp_sys_clock_wander_seconds_per_second gauge
+meinberg_ltos_ntp_sys_clock_wander_seconds_per_second{host="m1000-gps.time.example.com",refid="MRS"} 0
+
+# HELP meinberg_ltos_ntp_sys_leap_indicator Meinberg NTP leap indicator (0 = no warning, 1 = last minute has 61 seconds, 2 = last minute has 59 seconds, 3 = unknown)
+# TYPE meinberg_ltos_ntp_sys_leap_indicator gauge
+meinberg_ltos_ntp_sys_leap_indicator{host="m1000-gps.time.example.com",refid="MRS"} 0
+
+# HELP meinberg_ltos_ntp_sys_leap_second_timestamp_seconds Meinberg NTP leap second (last or next) in seconds since UNIX epoch
+# TYPE meinberg_ltos_ntp_sys_leap_second_timestamp_seconds gauge
+meinberg_ltos_ntp_sys_leap_second_timestamp_seconds{host="m1000-gps.time.example.com",refid="MRS"} 1.4832288e+09
+
+# HELP meinberg_ltos_ntp_sys_precision_seconds Meinberg NTP precision in seconds
+# TYPE meinberg_ltos_ntp_sys_precision_seconds gauge
+meinberg_ltos_ntp_sys_precision_seconds{host="m1000-gps.time.example.com",refid="MRS"} 9.5367431640625e-07
+
+# HELP meinberg_ltos_ntp_sys_root_delay_seconds Meinberg NTP root delay in seconds
+# TYPE meinberg_ltos_ntp_sys_root_delay_seconds gauge
+meinberg_ltos_ntp_sys_root_delay_seconds{host="m1000-gps.time.example.com",refid="MRS"} 0
+
+# HELP meinberg_ltos_ntp_sys_root_dispersion_seconds Meinberg NTP root dispersion in seconds
+# TYPE meinberg_ltos_ntp_sys_root_dispersion_seconds gauge
+meinberg_ltos_ntp_sys_root_dispersion_seconds{host="m1000-gps.time.example.com",refid="MRS"} 0.000118
+
+# HELP meinberg_ltos_ntp_sys_stratum Meinberg NTP stratum level
+# TYPE meinberg_ltos_ntp_sys_stratum gauge
+meinberg_ltos_ntp_sys_stratum{host="m1000-gps.time.example.com",refid="MRS"} 1
+
+# HELP meinberg_ltos_scrape_duration_seconds Duration of the scrape of the Meinberg LTOS device in seconds
+# TYPE meinberg_ltos_scrape_duration_seconds gauge
+meinberg_ltos_scrape_duration_seconds{target="http://localhost"} 0
+
+# HELP meinberg_ltos_storage_total_bytes Total size of the storage volume in bytes
+# TYPE meinberg_ltos_storage_total_bytes gauge
+meinberg_ltos_storage_total_bytes{host="m1000-gps.time.example.com",mount="/"} 9.99780352e+08
+meinberg_ltos_storage_total_bytes{host="m1000-gps.time.example.com",mount="/data"} 3.286274048e+09
+meinberg_ltos_storage_total_bytes{host="m1000-gps.time.example.com",mount="/mnt/flash"} 4.00326656e+08
+meinberg_ltos_storage_total_bytes{host="m1000-gps.time.example.com",mount="/mnt/upload"} 1.34217728e+08
+meinberg_ltos_storage_total_bytes{host="m1000-gps.time.example.com",mount="/tmp"} 1.34217728e+08
+meinberg_ltos_storage_total_bytes{host="m1000-gps.time.example.com",mount="/var"} 5.36870912e+08
+meinberg_ltos_storage_total_bytes{host="m1000-gps.time.example.com",mount="/www"} 2.68435456e+08
+
+# HELP meinberg_ltos_storage_used_bytes Used bytes of the storage volume
+# TYPE meinberg_ltos_storage_used_bytes gauge
+meinberg_ltos_storage_used_bytes{host="m1000-gps.time.example.com",mount="/"} 3.6478976e+07
+meinberg_ltos_storage_used_bytes{host="m1000-gps.time.example.com",mount="/data"} 1.252298752e+09
+meinberg_ltos_storage_used_bytes{host="m1000-gps.time.example.com",mount="/mnt/flash"} 2.94322176e+08
+meinberg_ltos_storage_used_bytes{host="m1000-gps.time.example.com",mount="/mnt/upload"} 0
+meinberg_ltos_storage_used_bytes{host="m1000-gps.time.example.com",mount="/tmp"} 4096
+meinberg_ltos_storage_used_bytes{host="m1000-gps.time.example.com",mount="/var"} 9.551872e+06
+meinberg_ltos_storage_used_bytes{host="m1000-gps.time.example.com",mount="/www"} 868352
+
+# HELP meinberg_ltos_system_cpu_info CPU information as labels (model, serial, etc.)
+# TYPE meinberg_ltos_system_cpu_info gauge
+meinberg_ltos_system_cpu_info{host="m1000-gps.time.example.com",model="ims-c15g2",serial_number="000000000002"} 1
+
+# HELP meinberg_ltos_system_cpu_load_avg CPU load averaged over 1, 5, and 15 minutes
+# TYPE meinberg_ltos_system_cpu_load_avg gauge
+meinberg_ltos_system_cpu_load_avg{host="m1000-gps.time.example.com",period="1"} 0.23
+meinberg_ltos_system_cpu_load_avg{host="m1000-gps.time.example.com",period="15"} 0.14
+meinberg_ltos_system_cpu_load_avg{host="m1000-gps.time.example.com",period="5"} 0.21
+
+# HELP meinberg_ltos_system_info Meinberg system information as labels (e.g., model, serial number, host)
+# TYPE meinberg_ltos_system_info gauge
+meinberg_ltos_system_info{host="m1000-gps.time.example.com",model="M1000",serial_number="000000000001"} 1
+
+# HELP meinberg_ltos_system_memory_bytes Total memory in bytes
+# TYPE meinberg_ltos_system_memory_bytes gauge
+meinberg_ltos_system_memory_bytes{host="m1000-gps.time.example.com"} 2.008784896e+09
+
+# HELP meinberg_ltos_system_memory_free_bytes Free memory in bytes
+# TYPE meinberg_ltos_system_memory_free_bytes gauge
+meinberg_ltos_system_memory_free_bytes{host="m1000-gps.time.example.com"} 1.828724736e+09
+
+# HELP meinberg_ltos_system_uptime_seconds System uptime in seconds
+# TYPE meinberg_ltos_system_uptime_seconds gauge
+meinberg_ltos_system_uptime_seconds{host="m1000-gps.time.example.com"} 7.24001753e+07
+
+# HELP meinberg_ltos_up Whether the last scrape of the Meinberg LTOS device succeeded (1 = up, 0 = down)
+# TYPE meinberg_ltos_up gauge
+meinberg_ltos_up{target="http://localhost"} 1
