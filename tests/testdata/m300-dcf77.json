@@ -2,8 +2,8 @@
   "system-information": {
     "API Version": "LANTIME REST API V10.21.016",
     "version": "fw_7.06.014-light",
-    "serial-number": "0123456789",
-    "hostname": "mbg2.time.example.com",
+    "serial-number": "000000000001",
+    "hostname": "m300-dcf77.time.example.com",
     "time-stamp": "2026-03-22T20:26:47",
     "model": "M300"
   },
@@ -371,7 +371,7 @@
           "duplex": "full",
           "operstate": true,
           "speed": "100",
-          "mac-address": "00:13:95:03:66:aa",
+          "mac-address": "00:00:5e:00:53:01",
           "link": true,
           "slot-id": 7,
           "slot-name": "cpu",
@@ -383,7 +383,7 @@
           "duplex": "-",
           "operstate": false,
           "speed": "-",
-          "mac-address": "00:60:6e:7c:31:92",
+          "mac-address": "00:00:5e:00:53:02",
           "link": false,
           "slot-id": 7,
           "slot-name": "cpu",
@@ -491,7 +491,7 @@
     },
     "chassis0": {
       "model": "M300",
-      "serial-number": "0123456789",
+      "serial-number": "000000000001",
       "backplane-revision": "V45",
       "firmware-image": "fw_7.06.014-light",
       "slot-layout": "1,9",
@@ -551,7 +551,7 @@
           "module": {
             "info": {
               "model": "pzf511",
-              "serial-number": "001122334455    ",
+              "serial-number": "000000000002    ",
               "software-revision": "v2.08",
               "sensors": {
                 "temperature-1": 0.0,
