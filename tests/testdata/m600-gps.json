@@ -3,7 +3,7 @@
     "API Version": "LANTIME REST API V20.05.013",
     "version": "fw_7.10.008",
     "serial-number": "0123456789",
-    "hostname": "mbg1.time.example.com",
+    "hostname": "m600-gps.time.example.com",
     "time-stamp": "2026-02-11T22:05:07",
     "model": "M600"
   },
@@ -471,7 +471,7 @@
           "duplex": "full",
           "operstate": true,
           "speed": "100",
-          "mac-address": "00:13:95:16:7c:9c",
+          "mac-address": "00:00:5e:00:53:01",
           "link": true,
           "slot-id": 7,
           "slot-name": "cpu",
@@ -511,7 +511,7 @@
             "ad-partner-oper-port-state": "N/A",
             "link-failure-count": "-",
             "mii-status": true,
-            "perm-hwaddr": "00:13:95:16:7c:9c",
+            "perm-hwaddr": "00:00:5e:00:53:01",
             "queue-id": "-",
             "state": "standalone"
           }
@@ -522,7 +522,7 @@
           "duplex": "-",
           "operstate": false,
           "speed": "-",
-          "mac-address": "00:00:00:00:00:00",
+          "mac-address": "00:00:5e:00:53:02",
           "link": false,
           "slot-id": -1,
           "slot-name": "",
@@ -562,7 +562,7 @@
             "ad-partner-oper-port-state": "N/A",
             "link-failure-count": "",
             "mii-status": false,
-            "perm-hwaddr": "00:00:00:00:00:00",
+            "perm-hwaddr": "00:00:5e:00:53:02",
             "queue-id": "-",
             "state": "standalone"
           }
@@ -573,7 +573,7 @@
           "duplex": "-",
           "operstate": false,
           "speed": "-",
-          "mac-address": "00:00:00:00:00:00",
+          "mac-address": "00:00:5e:00:53:03",
           "link": false,
           "slot-id": -1,
           "slot-name": "",
@@ -613,7 +613,7 @@
             "ad-partner-oper-port-state": "N/A",
             "link-failure-count": "",
             "mii-status": false,
-            "perm-hwaddr": "00:00:00:00:00:00",
+            "perm-hwaddr": "00:00:5e:00:53:03",
             "queue-id": "-",
             "state": "standalone"
           }
@@ -624,7 +624,7 @@
           "duplex": "-",
           "operstate": false,
           "speed": "-",
-          "mac-address": "00:00:00:00:00:00",
+          "mac-address": "00:00:5e:00:53:04",
           "link": false,
           "slot-id": -1,
           "slot-name": "",
@@ -664,7 +664,7 @@
             "ad-partner-oper-port-state": "N/A",
             "link-failure-count": "",
             "mii-status": false,
-            "perm-hwaddr": "00:00:00:00:00:00",
+            "perm-hwaddr": "00:00:5e:00:53:04",
             "queue-id": "-",
             "state": "standalone"
           }
@@ -848,7 +848,7 @@
     },
     "chassis0": {
       "model": "M600",
-      "serial-number": "030111006950",
+      "serial-number": "000000000001",
       "backplane-revision": "V53",
       "firmware-image": "fw_7.10.008",
       "slot-layout": "1,9",
@@ -892,7 +892,7 @@
             "dac-val": null,
             "info": {
               "model": "grc180",
-              "serial-number": "029811038330",
+              "serial-number": "000000000002",
               "software-revision": "v2.16",
               "sensors": {
                 "temperature-1": 0.0,
