@@ -240,7 +240,7 @@ meinberg_ltos_system_cpu_load_avg{host="m600-gps.time.example.com",period="5"} 0
 
 # HELP meinberg_ltos_system_info Meinberg system information as labels (e.g., model, serial number, host)
 # TYPE meinberg_ltos_system_info gauge
-meinberg_ltos_system_info{host="m600-gps.time.example.com",model="M600",serial_number="0123456789"} 1
+meinberg_ltos_system_info{host="m600-gps.time.example.com",model="M600",serial_number="000000000001"} 1
 
 # HELP meinberg_ltos_system_memory_bytes Total memory in bytes
 # TYPE meinberg_ltos_system_memory_bytes gauge

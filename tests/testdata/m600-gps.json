@@ -2,7 +2,7 @@
   "system-information": {
     "API Version": "LANTIME REST API V20.05.013",
     "version": "fw_7.10.008",
-    "serial-number": "0123456789",
+    "serial-number": "000000000001",
     "hostname": "m600-gps.time.example.com",
     "time-stamp": "2026-02-11T22:05:07",
     "model": "M600"
