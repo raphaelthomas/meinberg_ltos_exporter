@@ -81,7 +81,7 @@ func NewCollector(config Config, client StatusFetcher, logger *slog.Logger) *Col
 		logger.Info("Collector disabled", "collector", "clock")
 	}
 	if !config.Receiver {
-		logger.Info("Collector disabled", "collector", "receiver")
+		logger.Info("Collector disabled", "collector", "clock-receiver")
 	}
 	if !config.NTP {
 		logger.Info("Collector disabled", "collector", "ntp")
