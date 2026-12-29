@@ -29,13 +29,14 @@ func firmwareVersion(version string) string {
 
 // firmwareArch derives the architecture from the image of raw form
 // "firmware-7.06.014-light-x86". The running version anchors the match, as
-// the version itself may contain the separator.
+// the version itself may contain the separator. Some devices put two
+// separators before the architecture ("firmware-7.08.015--x86").
 func firmwareArch(image, running string) string {
-	arch, ok := strings.CutPrefix(image, firmwareImagePrefix+firmwareVersion(running)+"-")
-	if !ok {
+	rest, ok := strings.CutPrefix(image, firmwareImagePrefix+firmwareVersion(running))
+	if !ok || !strings.HasPrefix(rest, "-") {
 		return ""
 	}
-	return arch
+	return strings.TrimLeft(rest, "-")
 }
 
 func boolToFloat64(b bool) float64 {
