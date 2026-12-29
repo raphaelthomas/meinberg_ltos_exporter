@@ -83,6 +83,8 @@ func TestFirmwareArch(t *testing.T) {
 		{"plain version", "firmware-7.10.008-x32", "fw_7.10.008", "x32"},
 		{"version with edition", "firmware-7.06.014-light-x86", "fw_7.06.014-light", "x86"},
 		{"running without prefix", "firmware-7.10.008-x32", "7.10.008", "x32"},
+		{"double separator", "firmware-7.08.015--x86", "fw_7.08.015", "x86"},
+		{"version followed by other text", "firmware-7.10.0081-x32", "fw_7.10.008", ""},
 		{"image of another version", "firmware-7.10.007-x32", "fw_7.10.008", ""},
 		{"image without arch", "firmware-7.10.008", "fw_7.10.008", ""},
 		{"unexpected image format", "7.10.008-x32", "fw_7.10.008", ""},
