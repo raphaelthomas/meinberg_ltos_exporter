@@ -120,9 +120,9 @@ func parseFlags() *Config {
 		Envar(envPrefix + "COLLECTOR_CLOCK").
 		BoolVar(&cfg.Collector.Clock)
 
-	app.Flag("collector.receiver", "Enable receiver collectors (GNSS + DCF77).").
+	app.Flag("collector.clock-receiver", "Enable clock receiver collectors (GNSS + DCF77).").
 		Default("true").
-		Envar(envPrefix + "COLLECTOR_RECEIVER").
+		Envar(envPrefix + "COLLECTOR_CLOCK_RECEIVER").
 		BoolVar(&cfg.Collector.Receiver)
 
 	app.Flag("collector.ntp", "Enable NTP collector.").
