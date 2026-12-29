@@ -14,6 +14,12 @@ type System struct {
 	Memory        Memory   `json:"memory"`
 	Mounts        []Mount  `json:"storage"`
 	Firmware      Firmware `json:"firmware"`
+	Power         *Power   `json:"power,omitempty"`
+}
+
+type Power struct {
+	ConsumptionWatts float64 `json:"current-power-consumption"`
+	CapacityWatts    float64 `json:"max-power-available"`
 }
 
 type Firmware struct {

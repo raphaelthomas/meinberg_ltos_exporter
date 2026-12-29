@@ -214,6 +214,14 @@ meinberg_ltos_ntp_sys_root_dispersion_seconds{host="m1000-gps.time.example.com",
 # TYPE meinberg_ltos_ntp_sys_stratum gauge
 meinberg_ltos_ntp_sys_stratum{host="m1000-gps.time.example.com",refid="MRS"} 1
 
+# HELP meinberg_ltos_power_capacity_watts Total power the power supplies can deliver in watts
+# TYPE meinberg_ltos_power_capacity_watts gauge
+meinberg_ltos_power_capacity_watts{host="m1000-gps.time.example.com"} 100
+
+# HELP meinberg_ltos_power_consumption_watts Power consumption of the device in watts
+# TYPE meinberg_ltos_power_consumption_watts gauge
+meinberg_ltos_power_consumption_watts{host="m1000-gps.time.example.com"} 30.9
+
 # HELP meinberg_ltos_scrape_duration_seconds Duration of the scrape of the Meinberg LTOS device in seconds
 # TYPE meinberg_ltos_scrape_duration_seconds gauge
 meinberg_ltos_scrape_duration_seconds{target="http://localhost"} 0

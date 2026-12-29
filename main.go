@@ -130,6 +130,11 @@ func parseFlags() *Config {
 		Envar(envPrefix + "COLLECTOR_NTP").
 		BoolVar(&cfg.Collector.NTP)
 
+	app.Flag("collector.power", "Enable power collector.").
+		Default("true").
+		Envar(envPrefix + "COLLECTOR_POWER").
+		BoolVar(&cfg.Collector.Power)
+
 	kingpin.MustParse(app.Parse(os.Args[1:]))
 
 	_ = cfg.LogLevel.UnmarshalText([]byte(*logLevelFlag))

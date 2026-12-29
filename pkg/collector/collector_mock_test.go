@@ -42,6 +42,7 @@ func allEnabledConfig() collector.Config {
 		Clock:        true,
 		Receiver:     true,
 		NTP:          true,
+		Power:        true,
 	}
 }
 
@@ -225,6 +226,7 @@ func TestCollect_CollectorsDisabled(t *testing.T) {
 		Clock:        false,
 		Receiver:     false,
 		NTP:          false,
+		Power:        false,
 	}
 
 	c := collector.NewCollector(cfg, mock, slog.New(slog.DiscardHandler))
@@ -249,6 +251,7 @@ func TestCollect_CollectorsDisabled(t *testing.T) {
 		"meinberg_ltos_clock_receiver_dcf77_",
 		"meinberg_ltos_ntp_sys_",
 		"meinberg_ltos_ntp_peer_",
+		"meinberg_ltos_power_",
 	}
 
 	for name := range metrics {
@@ -310,6 +313,63 @@ func TestCollect_SlotModuleWithoutInfo(t *testing.T) {
 		if _, ok := metrics[name]; ok {
 			t.Errorf("did not expect %s for a module without info", name)
 		}
+	}
+}
+
+func TestCollect_Power(t *testing.T) {
+	tests := []struct {
+		name  string
+		power *models.Power
+		want  map[string]string // empty value: absent
+	}{
+		{
+			"reported",
+			&models.Power{ConsumptionWatts: 30.9, CapacityWatts: 100},
+			map[string]string{
+				"meinberg_ltos_power_consumption_watts": "30.9",
+				"meinberg_ltos_power_capacity_watts":    "100",
+			},
+		},
+		{
+			"not reported",
+			nil,
+			map[string]string{
+				"meinberg_ltos_power_consumption_watts": "",
+				"meinberg_ltos_power_capacity_watts":    "",
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mock := &mockFetcher{
+				target: "https://clock.example.com",
+				response: &models.StatusResponse{
+					SystemInformation: models.SystemInformation{Hostname: "clock1"},
+					Data: models.StatusData{
+						System: models.System{Power: tt.power},
+					},
+				},
+			}
+			c := collector.NewCollector(allEnabledConfig(), mock, slog.New(slog.DiscardHandler))
+			metrics := collectMetrics(t, c)
+
+			for name, want := range tt.want {
+				samples := metrics[name]
+				if want == "" {
+					if len(samples) != 0 {
+						t.Errorf("did not expect %s, got: %v", name, samples)
+					}
+					continue
+				}
+				if len(samples) != 1 {
+					t.Fatalf("expected 1 %s sample, got %d", name, len(samples))
+				}
+				if !strings.HasSuffix(samples[0], " "+want) {
+					t.Errorf("expected %s=%s, got: %s", name, want, samples[0])
+				}
+			}
+		})
 	}
 }
 
