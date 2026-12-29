@@ -26,11 +26,21 @@ var (
 		),
 		valueType: prometheus.GaugeValue,
 	}
+	powerRedundancyAvailable = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, powerSubsystem, "redundancy_available"),
+			"Whether the device keeps running when one power supply fails (1 = yes, 0 = no)",
+			[]string{"host"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
 )
 
 func describePower(ch chan<- *prometheus.Desc) {
 	ch <- powerConsumption.desc
 	ch <- powerCapacity.desc
+	ch <- powerRedundancyAvailable.desc
 }
 
 func (c *Collector) collectPower(ch chan<- prometheus.Metric, host string, power *models.Power) {
@@ -39,4 +49,5 @@ func (c *Collector) collectPower(ch chan<- prometheus.Metric, host string, power
 	}
 	ch <- powerConsumption.mustNewConstMetric(power.ConsumptionWatts, host)
 	ch <- powerCapacity.mustNewConstMetric(power.CapacityWatts, host)
+	ch <- powerRedundancyAvailable.mustNewConstMetric(boolToFloat64(power.RedundancyAvailable), host)
 }

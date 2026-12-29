@@ -222,6 +222,10 @@ meinberg_ltos_power_capacity_watts{host="m1000-gps.time.example.com"} 100
 # TYPE meinberg_ltos_power_consumption_watts gauge
 meinberg_ltos_power_consumption_watts{host="m1000-gps.time.example.com"} 30.9
 
+# HELP meinberg_ltos_power_redundancy_available Whether the device keeps running when one power supply fails (1 = yes, 0 = no)
+# TYPE meinberg_ltos_power_redundancy_available gauge
+meinberg_ltos_power_redundancy_available{host="m1000-gps.time.example.com"} 1
+
 # HELP meinberg_ltos_scrape_duration_seconds Duration of the scrape of the Meinberg LTOS device in seconds
 # TYPE meinberg_ltos_scrape_duration_seconds gauge
 meinberg_ltos_scrape_duration_seconds{target="http://localhost"} 0

@@ -324,18 +324,27 @@ func TestCollect_Power(t *testing.T) {
 	}{
 		{
 			"reported",
-			&models.Power{ConsumptionWatts: 30.9, CapacityWatts: 100},
+			&models.Power{ConsumptionWatts: 30.9, CapacityWatts: 100, RedundancyAvailable: true},
 			map[string]string{
-				"meinberg_ltos_power_consumption_watts": "30.9",
-				"meinberg_ltos_power_capacity_watts":    "100",
+				"meinberg_ltos_power_consumption_watts":    "30.9",
+				"meinberg_ltos_power_capacity_watts":       "100",
+				"meinberg_ltos_power_redundancy_available": "1",
+			},
+		},
+		{
+			"without redundancy",
+			&models.Power{ConsumptionWatts: 60, CapacityWatts: 50},
+			map[string]string{
+				"meinberg_ltos_power_redundancy_available": "0",
 			},
 		},
 		{
 			"not reported",
 			nil,
 			map[string]string{
-				"meinberg_ltos_power_consumption_watts": "",
-				"meinberg_ltos_power_capacity_watts":    "",
+				"meinberg_ltos_power_consumption_watts":    "",
+				"meinberg_ltos_power_capacity_watts":       "",
+				"meinberg_ltos_power_redundancy_available": "",
 			},
 		},
 	}
