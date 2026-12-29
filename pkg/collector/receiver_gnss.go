@@ -133,18 +133,16 @@ func (c *Collector) collectReceiverGNSS(ch chan<- prometheus.Metric, host string
 			ch <- clkRcvGNSSAltitude.mustNewConstMetric(slot.Module.Satellites.Altitude, host, slot.Name)
 		}
 
-		if slot.Module.GRC != nil {
-			if slot.Module.GRC.Antenna != nil {
-				ch <- clkRcvGNSSAntConnected.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Antenna.IsConnected), host, slot.Name)
-				ch <- clkRcvGNSSAntShortCircuit.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Antenna.HasShortCircuit), host, slot.Name)
-			}
+		if slot.Module.GRC != nil && slot.Module.GRC.Antenna != nil {
+			ch <- clkRcvGNSSAntConnected.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Antenna.IsConnected), host, slot.Name)
+			ch <- clkRcvGNSSAntShortCircuit.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Antenna.HasShortCircuit), host, slot.Name)
+		}
 
-			if slot.Module.GRC.Receiver != nil {
-				ch <- clkRcvGNSSSynced.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Receiver.IsSynchronized), host, slot.Name)
-				ch <- clkRcvGNSSTracking.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Receiver.IsTracking), host, slot.Name)
-				ch <- clkRcvGNSSWarmBoot.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Receiver.IsWarmBooting), host, slot.Name)
-				ch <- clkRcvGNSSColdBoot.mustNewConstMetric(boolToFloat64(slot.Module.GRC.Receiver.IsColdBooting), host, slot.Name)
-			}
+		if receiver := slot.Module.GNSSReceiver(); receiver != nil {
+			ch <- clkRcvGNSSSynced.mustNewConstMetric(boolToFloat64(receiver.IsSynchronized), host, slot.Name)
+			ch <- clkRcvGNSSTracking.mustNewConstMetric(boolToFloat64(receiver.IsTracking), host, slot.Name)
+			ch <- clkRcvGNSSWarmBoot.mustNewConstMetric(boolToFloat64(receiver.IsWarmBooting), host, slot.Name)
+			ch <- clkRcvGNSSColdBoot.mustNewConstMetric(boolToFloat64(receiver.IsColdBooting), host, slot.Name)
 		}
 	})
 }

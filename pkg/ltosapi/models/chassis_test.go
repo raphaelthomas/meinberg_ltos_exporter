@@ -67,3 +67,40 @@ func TestClockStatus_IsOscillatorWarmedUp(t *testing.T) {
 		t.Error("expected false for 'warming-up'")
 	}
 }
+
+func TestSlotModule_GNSSReceiver(t *testing.T) {
+	tests := []struct {
+		name   string
+		input  string
+		synced bool
+		isNil  bool
+	}{
+		{"grc", `{"grc": {"receiver": {"synchronized": true}}}`, true, false},
+		{"gps", `{"gps": {"receiver": {"synchronized": true}}}`, true, false},
+		{"grc without receiver falls back to gps", `{"grc": {}, "gps": {"receiver": {"synchronized": true}}}`, true, false},
+		{"gps without receiver", `{"gps": {}}`, false, true},
+		{"neither", `{}`, false, true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var m SlotModule
+			if err := json.Unmarshal([]byte(tt.input), &m); err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			got := m.GNSSReceiver()
+			if tt.isNil {
+				if got != nil {
+					t.Fatalf("got %+v, want nil", got)
+				}
+				return
+			}
+			if got == nil {
+				t.Fatal("got nil, want receiver")
+			}
+			if got.IsSynchronized != tt.synced {
+				t.Errorf("IsSynchronized = %v, want %v", got.IsSynchronized, tt.synced)
+			}
+		})
+	}
+}

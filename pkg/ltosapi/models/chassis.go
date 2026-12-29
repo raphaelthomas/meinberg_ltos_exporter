@@ -29,8 +29,21 @@ type SlotModule struct {
 
 	Satellites *Satellites `json:"satellites,omitempty"`
 	GRC        *GRC        `json:"grc,omitempty"`
+	GPS        *GPS        `json:"gps,omitempty"`
 
 	DCF77 *DCF77 `json:"dcf77,omitempty"`
+}
+
+// GNSSReceiver returns the GNSS receiver state, which GRC receivers (e.g.
+// grc180) report under "grc" and GPS receivers (e.g. gps182) under "gps".
+func (m SlotModule) GNSSReceiver() *Receiver {
+	if m.GRC != nil && m.GRC.Receiver != nil {
+		return m.GRC.Receiver
+	}
+	if m.GPS != nil {
+		return m.GPS.Receiver
+	}
+	return nil
 }
 
 type SlotModuleInfo struct {
@@ -93,6 +106,10 @@ type Satellites struct {
 
 type GRC struct {
 	Antenna  *Antenna  `json:"antenna,omitempty"`
+	Receiver *Receiver `json:"receiver,omitempty"`
+}
+
+type GPS struct {
 	Receiver *Receiver `json:"receiver,omitempty"`
 }
 
