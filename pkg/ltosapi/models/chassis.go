@@ -46,6 +46,22 @@ func (m SlotModule) GNSSReceiver() *Receiver {
 	return nil
 }
 
+// GNSSAntenna returns the GNSS antenna state. GRC receivers (e.g. grc180)
+// report it under "grc" as "connected", GPS receivers (e.g. gps182) under
+// "gps" as the inverse "no-antenna".
+func (m SlotModule) GNSSAntenna() *Antenna {
+	if m.GRC != nil && m.GRC.Antenna != nil {
+		return m.GRC.Antenna
+	}
+	if m.GPS != nil && m.GPS.Antenna != nil {
+		return &Antenna{
+			IsConnected:     !m.GPS.Antenna.IsMissing,
+			HasShortCircuit: m.GPS.Antenna.HasShortCircuit,
+		}
+	}
+	return nil
+}
+
 type SlotModuleInfo struct {
 	Model            string       `json:"model"`
 	SerialNumber     SerialNumber `json:"serial-number"`
@@ -110,7 +126,13 @@ type GRC struct {
 }
 
 type GPS struct {
-	Receiver *Receiver `json:"receiver,omitempty"`
+	Antenna  *GPSAntenna `json:"antenna,omitempty"`
+	Receiver *Receiver   `json:"receiver,omitempty"`
+}
+
+type GPSAntenna struct {
+	IsMissing       bool `json:"no-antenna"`
+	HasShortCircuit bool `json:"short-circuit"`
 }
 
 type Antenna struct {
