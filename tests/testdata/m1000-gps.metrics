@@ -26,6 +26,14 @@ meinberg_ltos_clock_oscillator_warmed_up{clock_id="clk1",host="m1000-gps.time.ex
 # TYPE meinberg_ltos_clock_receiver_gnss_altitude_meters gauge
 meinberg_ltos_clock_receiver_gnss_altitude_meters{clock_id="clk1",host="m1000-gps.time.example.com"} 555.5
 
+# HELP meinberg_ltos_clock_receiver_gnss_antenna_connected Meinberg GNSS receiver antenna connected (1 = connected, 0 = not connected)
+# TYPE meinberg_ltos_clock_receiver_gnss_antenna_connected gauge
+meinberg_ltos_clock_receiver_gnss_antenna_connected{clock_id="clk1",host="m1000-gps.time.example.com"} 1
+
+# HELP meinberg_ltos_clock_receiver_gnss_antenna_short_circuit Meinberg GNSS receiver antenna short circuit detected (1 = short circuit, 0 = no short circuit)
+# TYPE meinberg_ltos_clock_receiver_gnss_antenna_short_circuit gauge
+meinberg_ltos_clock_receiver_gnss_antenna_short_circuit{clock_id="clk1",host="m1000-gps.time.example.com"} 0
+
 # HELP meinberg_ltos_clock_receiver_gnss_cold_boot GNSS receiver cold boot status (1 = cold boot, 0 = not cold boot)
 # TYPE meinberg_ltos_clock_receiver_gnss_cold_boot gauge
 meinberg_ltos_clock_receiver_gnss_cold_boot{clock_id="clk1",host="m1000-gps.time.example.com"} 0

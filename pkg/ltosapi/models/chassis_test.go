@@ -104,3 +104,46 @@ func TestSlotModule_GNSSReceiver(t *testing.T) {
 		})
 	}
 }
+
+func TestSlotModule_GNSSAntenna(t *testing.T) {
+	tests := []struct {
+		name         string
+		input        string
+		connected    bool
+		shortCircuit bool
+		isNil        bool
+	}{
+		{"grc connected", `{"grc": {"antenna": {"connected": true, "short-circuit": false}}}`, true, false, false},
+		{"grc disconnected", `{"grc": {"antenna": {"connected": false, "short-circuit": true}}}`, false, true, false},
+		{"gps connected", `{"gps": {"antenna": {"no-antenna": false, "short-circuit": false}}}`, true, false, false},
+		{"gps missing", `{"gps": {"antenna": {"no-antenna": true, "short-circuit": true}}}`, false, true, false},
+		{"grc without antenna falls back to gps", `{"grc": {}, "gps": {"antenna": {"no-antenna": false}}}`, true, false, false},
+		{"gps without antenna", `{"gps": {}}`, false, false, true},
+		{"neither", `{}`, false, false, true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var m SlotModule
+			if err := json.Unmarshal([]byte(tt.input), &m); err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			got := m.GNSSAntenna()
+			if tt.isNil {
+				if got != nil {
+					t.Fatalf("got %+v, want nil", got)
+				}
+				return
+			}
+			if got == nil {
+				t.Fatal("got nil, want antenna")
+			}
+			if got.IsConnected != tt.connected {
+				t.Errorf("IsConnected = %v, want %v", got.IsConnected, tt.connected)
+			}
+			if got.HasShortCircuit != tt.shortCircuit {
+				t.Errorf("HasShortCircuit = %v, want %v", got.HasShortCircuit, tt.shortCircuit)
+			}
+		})
+	}
+}
