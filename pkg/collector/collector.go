@@ -44,6 +44,7 @@ type Config struct {
 	Clock        bool
 	Receiver     bool
 	NTP          bool
+	Power        bool
 }
 
 type StatusFetcher interface {
@@ -84,6 +85,9 @@ func NewCollector(config Config, client StatusFetcher, logger *slog.Logger) *Col
 	}
 	if !config.NTP {
 		logger.Info("Collector disabled", "collector", "ntp")
+	}
+	if !config.Power {
+		logger.Info("Collector disabled", "collector", "power")
 	}
 
 	return &Collector{
@@ -167,6 +171,9 @@ func (c *Collector) Describe(ch chan<- *prometheus.Desc) {
 	if c.config.NTP {
 		describeNTP(ch)
 	}
+	if c.config.Power {
+		describePower(ch)
+	}
 }
 
 func (c *Collector) Collect(ch chan<- prometheus.Metric) {
@@ -235,6 +242,9 @@ func (c *Collector) Collect(ch chan<- prometheus.Metric) {
 	}
 	if c.config.NTP {
 		c.collectNTP(ch, host, status.Data.NTP)
+	}
+	if c.config.Power {
+		c.collectPower(ch, host, status.Data.System.Power)
 	}
 	if c.config.Clock {
 		c.collectClock(ch, host, status.Data.Chassis.Slots)

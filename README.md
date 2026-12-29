@@ -74,6 +74,7 @@ Flags:
       --[no-]collector.clock     Enable clock collector. ($MEINBERG_LTOS_EXPORTER_COLLECTOR_CLOCK)
       --[no-]collector.receiver  Enable receiver collectors (GNSS + DCF77). ($MEINBERG_LTOS_EXPORTER_COLLECTOR_RECEIVER)
       --[no-]collector.ntp       Enable NTP collector. ($MEINBERG_LTOS_EXPORTER_COLLECTOR_NTP)
+      --[no-]collector.power     Enable power collector. ($MEINBERG_LTOS_EXPORTER_COLLECTOR_POWER)
 ```
 
 These parameters can be provided as environment variables or command-line

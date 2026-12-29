@@ -61,6 +61,7 @@ func TestCollector(t *testing.T) {
 				Clock:        true,
 				Receiver:     true,
 				NTP:          true,
+				Power:        true,
 			}
 			c := collector.NewCollector(cfg, client, slog.New(slog.DiscardHandler))
 
