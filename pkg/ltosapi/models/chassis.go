@@ -21,6 +21,7 @@ type Slot struct {
 const (
 	SlotTypeCPU   = "cpu"
 	SlotTypeClock = "clk"
+	SlotTypePower = "pwr"
 )
 
 type SlotModule struct {
@@ -32,6 +33,8 @@ type SlotModule struct {
 	GPS        *GPS        `json:"gps,omitempty"`
 
 	DCF77 *DCF77 `json:"dcf77,omitempty"`
+
+	PowerAvailable *bool `json:"power-available,omitempty"`
 }
 
 // GNSSReceiver returns the GNSS receiver state, which GRC receivers (e.g.

@@ -226,6 +226,16 @@ meinberg_ltos_power_consumption_watts{host="m1000-gps.time.example.com"} 30.9
 # TYPE meinberg_ltos_power_redundancy_available gauge
 meinberg_ltos_power_redundancy_available{host="m1000-gps.time.example.com"} 1
 
+# HELP meinberg_ltos_power_supply_installed Whether a power supply is installed in the slot (1 = installed, 0 = empty)
+# TYPE meinberg_ltos_power_supply_installed gauge
+meinberg_ltos_power_supply_installed{host="m1000-gps.time.example.com",slot="pwr1"} 1
+meinberg_ltos_power_supply_installed{host="m1000-gps.time.example.com",slot="pwr2"} 1
+
+# HELP meinberg_ltos_power_supply_running Whether the power supply in the slot is running and delivers power (1 = running, 0 = not running)
+# TYPE meinberg_ltos_power_supply_running gauge
+meinberg_ltos_power_supply_running{host="m1000-gps.time.example.com",slot="pwr1"} 1
+meinberg_ltos_power_supply_running{host="m1000-gps.time.example.com",slot="pwr2"} 1
+
 # HELP meinberg_ltos_scrape_duration_seconds Duration of the scrape of the Meinberg LTOS device in seconds
 # TYPE meinberg_ltos_scrape_duration_seconds gauge
 meinberg_ltos_scrape_duration_seconds{target="http://localhost"} 0
