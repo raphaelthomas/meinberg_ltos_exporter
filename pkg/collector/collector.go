@@ -244,7 +244,7 @@ func (c *Collector) Collect(ch chan<- prometheus.Metric) {
 		c.collectNTP(ch, host, status.Data.NTP)
 	}
 	if c.config.Power {
-		c.collectPower(ch, host, status.Data.System.Power)
+		c.collectPower(ch, host, status.Data.System.Power, status.Data.Chassis.Slots)
 	}
 	if c.config.Clock {
 		c.collectClock(ch, host, status.Data.Chassis.Slots)

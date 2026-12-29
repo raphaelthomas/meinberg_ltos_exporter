@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -379,6 +380,51 @@ func TestCollect_Power(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestCollect_PowerSupplies(t *testing.T) {
+	yes, no := true, false
+	mock := &mockFetcher{
+		target: "https://clock.example.com",
+		response: &models.StatusResponse{
+			SystemInformation: models.SystemInformation{Hostname: "clock1"},
+			Data: models.StatusData{
+				Chassis: models.Chassis{
+					Slots: []models.Slot{
+						{Type: models.SlotTypePower, Name: "pwr1", Module: &models.SlotModule{
+							Info: &models.SlotModuleInfo{Model: "psu"}, PowerAvailable: &yes,
+						}},
+						{Type: models.SlotTypePower, Name: "pwr2", Module: &models.SlotModule{PowerAvailable: &no}},
+						{Type: models.SlotTypePower, Name: "pwr3", Module: &models.SlotModule{}},
+						{Type: models.SlotTypePower, Name: "pwr4"},
+					},
+				},
+			},
+		},
+	}
+	c := collector.NewCollector(allEnabledConfig(), mock, slog.New(slog.DiscardHandler))
+	metrics := collectMetrics(t, c)
+
+	for name, want := range map[string][]string{
+		"meinberg_ltos_power_supply_installed": {
+			`meinberg_ltos_power_supply_installed{host="clock1",slot="pwr1"} 1`,
+			`meinberg_ltos_power_supply_installed{host="clock1",slot="pwr2"} 0`,
+			`meinberg_ltos_power_supply_installed{host="clock1",slot="pwr3"} 0`,
+		},
+		"meinberg_ltos_power_supply_running": {
+			`meinberg_ltos_power_supply_running{host="clock1",slot="pwr1"} 1`,
+			`meinberg_ltos_power_supply_running{host="clock1",slot="pwr2"} 0`,
+		},
+	} {
+		if got := metrics[name]; !slices.Equal(got, want) {
+			t.Errorf("%s = %v, want %v", name, got, want)
+		}
+	}
+
+	// Power budget metrics need system.power, which this response lacks
+	if _, ok := metrics["meinberg_ltos_power_consumption_watts"]; ok {
+		t.Error("did not expect power_consumption_watts without system.power")
 	}
 }
 

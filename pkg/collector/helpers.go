@@ -62,3 +62,7 @@ func forEachCPUSlot(slots []models.Slot, fn func(models.Slot)) {
 func forEachClockSlot(slots []models.Slot, fn func(models.Slot)) {
 	forEachSlotWithModule(slots, models.SlotTypeClock, fn)
 }
+
+func forEachPowerSlot(slots []models.Slot, fn func(models.Slot)) {
+	forEachSlotWithModule(slots, models.SlotTypePower, fn)
+}
