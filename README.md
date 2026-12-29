@@ -30,6 +30,7 @@ The exporter has been tested with the following Meinberg LTOS devices:
 | ----- | -------- | ------------     |
 | M600  | grc180   | 7.10.008 & later |
 | M300  | pzf511   | 7.06.014-light   |
+| M1000 | gps182   | 7.08.015         |
 
 ## Docker
 
