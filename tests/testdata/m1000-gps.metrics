@@ -26,6 +26,10 @@ meinberg_ltos_clock_oscillator_warmed_up{clock_id="clk1",host="m1000-gps.time.ex
 # TYPE meinberg_ltos_clock_receiver_gnss_altitude_meters gauge
 meinberg_ltos_clock_receiver_gnss_altitude_meters{clock_id="clk1",host="m1000-gps.time.example.com"} 555.5
 
+# HELP meinberg_ltos_clock_receiver_gnss_cold_boot GNSS receiver cold boot status (1 = cold boot, 0 = not cold boot)
+# TYPE meinberg_ltos_clock_receiver_gnss_cold_boot gauge
+meinberg_ltos_clock_receiver_gnss_cold_boot{clock_id="clk1",host="m1000-gps.time.example.com"} 0
+
 # HELP meinberg_ltos_clock_receiver_gnss_latitude_degrees Meinberg GNSS receiver latitude
 # TYPE meinberg_ltos_clock_receiver_gnss_latitude_degrees gauge
 meinberg_ltos_clock_receiver_gnss_latitude_degrees{clock_id="clk1",host="m1000-gps.time.example.com"} 46.951083
@@ -41,6 +45,18 @@ meinberg_ltos_clock_receiver_gnss_satellites_good{clock_id="clk1",host="m1000-gp
 # HELP meinberg_ltos_clock_receiver_gnss_satellites_in_view Number of satellites (theoretically) in view of the GNSS receiver
 # TYPE meinberg_ltos_clock_receiver_gnss_satellites_in_view gauge
 meinberg_ltos_clock_receiver_gnss_satellites_in_view{clock_id="clk1",host="m1000-gps.time.example.com"} 10
+
+# HELP meinberg_ltos_clock_receiver_gnss_synchronized Meinberg GNSS receiver synchronization status (1 = synced, 0 = not synced)
+# TYPE meinberg_ltos_clock_receiver_gnss_synchronized gauge
+meinberg_ltos_clock_receiver_gnss_synchronized{clock_id="clk1",host="m1000-gps.time.example.com"} 1
+
+# HELP meinberg_ltos_clock_receiver_gnss_tracking Meinberg GNSS receiver tracking status (1 = tracking, 0 = not tracking)
+# TYPE meinberg_ltos_clock_receiver_gnss_tracking gauge
+meinberg_ltos_clock_receiver_gnss_tracking{clock_id="clk1",host="m1000-gps.time.example.com"} 0
+
+# HELP meinberg_ltos_clock_receiver_gnss_warm_boot GNSS receiver warm boot status (1 = warm boot, 0 = not warm boot)
+# TYPE meinberg_ltos_clock_receiver_gnss_warm_boot gauge
+meinberg_ltos_clock_receiver_gnss_warm_boot{clock_id="clk1",host="m1000-gps.time.example.com"} 0
 
 # HELP meinberg_ltos_clock_synchronized Meinberg clock synchronization status (1 = synchronized, 0 = not synchronized)
 # TYPE meinberg_ltos_clock_synchronized gauge
