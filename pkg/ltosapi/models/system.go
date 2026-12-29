@@ -18,8 +18,9 @@ type System struct {
 }
 
 type Power struct {
-	ConsumptionWatts float64 `json:"current-power-consumption"`
-	CapacityWatts    float64 `json:"max-power-available"`
+	ConsumptionWatts    float64 `json:"current-power-consumption"`
+	CapacityWatts       float64 `json:"max-power-available"`
+	RedundancyAvailable bool    `json:"redundancy-available"`
 }
 
 type Firmware struct {
