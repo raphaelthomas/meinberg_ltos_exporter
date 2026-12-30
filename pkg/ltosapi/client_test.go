@@ -26,6 +26,31 @@ func testLogger() *slog.Logger {
 	return slog.New(slog.DiscardHandler)
 }
 
+// minimalStatus is the smallest status response that decodes.
+const minimalStatus = `{"data": {"system": {"firmware": {"running": "fw_7.10.008", "fwimage": "firmware-7.10.008-x32"}}}}`
+
+func TestDecodeStatus_Firmware(t *testing.T) {
+	tests := []struct {
+		name    string
+		body    string
+		wantErr bool
+	}{
+		{"with firmware", minimalStatus, false},
+		{"without firmware", `{"data": {"system": {}}}`, true},
+		{"without system", `{"data": {}}`, true},
+		{"empty object", `{}`, true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := decodeStatus(strings.NewReader(tt.body))
+			if (err != nil) != tt.wantErr {
+				t.Errorf("decodeStatus() error = %v, wantErr %v", err, tt.wantErr)
+			}
+		})
+	}
+}
+
 func TestTarget(t *testing.T) {
 	client, err := NewClient("https://clock.example.com", "", "", false)
 	if err != nil {
@@ -91,7 +116,10 @@ func TestFetchStatus_Success(t *testing.T) {
 		w.Header().Set("Content-Type", "application/json")
 		mustWrite(t, w, []byte(`{
 			"system-information": {"hostname": "clock1", "version": "7.10.008"},
-			"data": {"rest-api": {"api-version": "20.05.013"}}
+			"data": {
+				"rest-api": {"api-version": "20.05.013"},
+				"system": {"firmware": {"running": "fw_7.10.008", "fwimage": "firmware-7.10.008-x32"}}
+			}
 		}`))
 	}))
 	defer srv.Close()
@@ -118,7 +146,7 @@ func TestFetchStatus_BasicAuth(t *testing.T) {
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotUser, gotPass, authPresent = r.BasicAuth()
-		mustWrite(t, w, []byte(`{"system-information": {}, "data": {"rest-api": {}}}`))
+		mustWrite(t, w, []byte(minimalStatus))
 	}))
 	defer srv.Close()
 
@@ -204,7 +232,7 @@ func TestFetchStatus_ResponseSizeLimit(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			// Valid JSON padded with trailing whitespace to the exact size.
-			body := []byte(`{}` + strings.Repeat(" ", tt.size-2))
+			body := []byte(minimalStatus + strings.Repeat(" ", tt.size-len(minimalStatus)))
 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				mustWrite(t, w, body)
 			}))

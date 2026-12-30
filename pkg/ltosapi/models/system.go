@@ -23,11 +23,54 @@ type Power struct {
 	RedundancyAvailable bool    `json:"redundancy-available"`
 }
 
+const (
+	firmwareVersionPrefix = "fw_"
+	firmwareImagePrefix   = "firmware-"
+)
+
 type Firmware struct {
 	Running  string `json:"running"`
 	Selected string `json:"selected"`
 	// Image is the running firmware image of raw form "firmware-7.10.008-x32"
 	Image string `json:"fwimage"`
+	Arch  string `json:"-"`
+}
+
+// UnmarshalJSON derives Arch from the image of raw form
+// "firmware-7.06.014-light-x86". The running version anchors the match, as
+// the version itself may contain the separator. Some devices put two
+// separators before the architecture ("firmware-7.08.015--x86").
+func (f *Firmware) UnmarshalJSON(data []byte) error {
+	// plain has Firmware's fields and tags but not its methods, so decoding
+	// into it does not recurse into this UnmarshalJSON.
+	type plain Firmware
+	var p plain
+
+	if err := json.Unmarshal(data, &p); err != nil {
+		return fmt.Errorf("failed to unmarshal firmware: %w", err)
+	}
+	if p.Running == "" {
+		return fmt.Errorf("failed to parse firmware: running version is missing")
+	}
+	if p.Image == "" {
+		return fmt.Errorf("failed to parse firmware: image is missing")
+	}
+
+	rest, ok := strings.CutPrefix(p.Image, firmwareImagePrefix+FirmwareVersion(p.Running))
+	p.Arch = strings.TrimLeft(rest, "-")
+	if !ok || !strings.HasPrefix(rest, "-") || p.Arch == "" {
+		return fmt.Errorf("failed to parse firmware architecture from image %q of running version %q", p.Image, p.Running)
+	}
+
+	*f = Firmware(p)
+
+	return nil
+}
+
+// FirmwareVersion strips the prefix of raw form "fw_7.06.014-light". The
+// edition suffix is kept, as it distinguishes firmware builds.
+func FirmwareVersion(raw string) string {
+	return strings.TrimPrefix(raw, firmwareVersionPrefix)
 }
 
 type CPULoad struct {

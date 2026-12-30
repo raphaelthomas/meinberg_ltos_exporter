@@ -161,10 +161,7 @@ func TestCollect_DeviceReachable(t *testing.T) {
 					UptimeSeconds: 12345,
 					CPULoad:       models.CPULoad{Load1: 0.1, Load5: 0.2, Load15: 0.3},
 					Memory:        models.Memory{Total: 228428 * 1024, Free: 161732 * 1024},
-					Firmware: models.Firmware{
-						Running: "fw_7.10.008",
-						Image:   "firmware-7.10.008-x32",
-					},
+					Firmware: models.Firmware{Arch: "x32"},
 				},
 			},
 		},
@@ -182,7 +179,7 @@ func TestCollect_DeviceReachable(t *testing.T) {
 		t.Errorf("expected up=1, got: %s", upSamples[0])
 	}
 
-	// Must report build_info, with the prefix stripped and the arch derived
+	// Must report build_info, with the prefix stripped
 	buildInfo := metrics["meinberg_ltos_build_info"]
 	if len(buildInfo) != 1 {
 		t.Fatalf("expected 1 build_info sample, got %d", len(buildInfo))
