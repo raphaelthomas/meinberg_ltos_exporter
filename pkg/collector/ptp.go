@@ -46,6 +46,24 @@ var (
 		),
 		valueType: prometheus.GaugeValue,
 	}
+	ptpMessagesReceived = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, ptpSubsystem, "messages_received_total"),
+			"Total PTP messages of the type the instance received",
+			[]string{"host", "slot", "instance", "type"},
+			nil,
+		),
+		valueType: prometheus.CounterValue,
+	}
+	ptpMessagesSent = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, ptpSubsystem, "messages_sent_total"),
+			"Total PTP messages of the type the instance sent",
+			[]string{"host", "slot", "instance", "type"},
+			nil,
+		),
+		valueType: prometheus.CounterValue,
+	}
 )
 
 func describePTP(ch chan<- *prometheus.Desc) {
@@ -53,6 +71,8 @@ func describePTP(ch chan<- *prometheus.Desc) {
 	ch <- ptpPortLinkUp.desc
 	ch <- ptpClockClass.desc
 	ch <- ptpClockAccuracy.desc
+	ch <- ptpMessagesReceived.desc
+	ch <- ptpMessagesSent.desc
 }
 
 func (c *Collector) collectPTP(ch chan<- prometheus.Metric, host string, slots []models.Slot) {
@@ -72,6 +92,14 @@ func (c *Collector) collectPTP(ch chan<- prometheus.Metric, host string, slots [
 				q := d.Default.ClockQuality
 				ch <- ptpClockClass.mustNewConstMetric(float64(q.ClockClass), host, slot.Name, instance)
 				ch <- ptpClockAccuracy.mustNewConstMetric(q.ClockAccuracy.Seconds(), host, slot.Name, instance)
+			}
+			if inst.Info != nil {
+				for msgType, n := range inst.Info.MessagesReceived {
+					ch <- ptpMessagesReceived.mustNewConstMetric(n, host, slot.Name, instance, msgType)
+				}
+				for msgType, n := range inst.Info.MessagesSent {
+					ch <- ptpMessagesSent.mustNewConstMetric(n, host, slot.Name, instance, msgType)
+				}
 			}
 		}
 	}
