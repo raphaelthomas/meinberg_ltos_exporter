@@ -87,12 +87,6 @@ func TestSystem_UnmarshalFirmware(t *testing.T) {
 	if err := json.Unmarshal([]byte(input), &s); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if s.Firmware.Running != "fw_7.06.014-light" {
-		t.Errorf("running = %q, want %q", s.Firmware.Running, "fw_7.06.014-light")
-	}
-	if s.Firmware.Selected != "fw_7.06.014-light" {
-		t.Errorf("selected = %q, want %q", s.Firmware.Selected, "fw_7.06.014-light")
-	}
 	if s.Firmware.Image != "firmware-7.06.014-light-x86" {
 		t.Errorf("image = %q, want %q", s.Firmware.Image, "firmware-7.06.014-light-x86")
 	}
@@ -105,26 +99,22 @@ func TestFirmware_UnmarshalJSON(t *testing.T) {
 	tests := []struct {
 		name      string
 		image     string
-		running   string
 		expected  string
 		expectErr bool
 	}{
-		{"plain version", "firmware-7.10.008-x32", "fw_7.10.008", "x32", false},
-		{"version with edition", "firmware-7.06.014-light-x86", "fw_7.06.014-light", "x86", false},
-		{"running without prefix", "firmware-7.10.008-x32", "7.10.008", "x32", false},
-		{"double separator", "firmware-7.08.015--x86", "fw_7.08.015", "x86", false},
-		{"version followed by other text", "firmware-7.10.0081-x32", "fw_7.10.008", "", true},
-		{"image of another version", "firmware-7.10.007-x32", "fw_7.10.008", "", true},
-		{"image without arch", "firmware-7.10.008", "fw_7.10.008", "", true},
-		{"image with separator but no arch", "firmware-7.10.008--", "fw_7.10.008", "", true},
-		{"unexpected image format", "7.10.008-x32", "fw_7.10.008", "", true},
-		{"empty image", "", "fw_7.10.008", "", true},
-		{"empty running", "firmware-7.10.008-x32", "", "", true},
+		{"plain version", "firmware-7.10.008-x32", "x32", false},
+		{"version with edition", "firmware-7.06.014-light-x86", "x86", false},
+		{"double separator", "firmware-7.08.015--x86", "x86", false},
+		{"originally shipped version", "firmware-7.0.021--x86", "x86", false},
+		{"image without arch", "firmware-7.10.008", "", true},
+		{"image with separator but no arch", "firmware-7.10.008--", "", true},
+		{"unexpected image format", "7.10.008-x32", "", true},
+		{"empty image", "", "", true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			input, err := json.Marshal(map[string]string{"running": tt.running, "fwimage": tt.image})
+			input, err := json.Marshal(map[string]string{"fwimage": tt.image})
 			if err != nil {
 				t.Fatal(err)
 			}
