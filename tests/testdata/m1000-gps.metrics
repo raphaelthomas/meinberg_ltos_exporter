@@ -18,6 +18,12 @@ meinberg_ltos_clock_estimated_time_quality_seconds{clock_id="clk1",host="m1000-g
 # TYPE meinberg_ltos_clock_info gauge
 meinberg_ltos_clock_info{clock_id="clk1",host="m1000-gps.time.example.com",model="gps182",oscillator_type="ocxo-dhq",serial_number="000000000003",software_revision="v2.82"} 1
 
+# HELP meinberg_ltos_clock_mrs_accurate Whether the MRS (multi reference source) time source is accurate (1 = accurate, 0 = not accurate)
+# TYPE meinberg_ltos_clock_mrs_accurate gauge
+meinberg_ltos_clock_mrs_accurate{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 1
+meinberg_ltos_clock_mrs_accurate{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 0
+meinberg_ltos_clock_mrs_accurate{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 0
+
 # HELP meinberg_ltos_clock_mrs_connected Whether the MRS (multi reference source) time source is connected (1 = connected, 0 = not connected)
 # TYPE meinberg_ltos_clock_mrs_connected gauge
 meinberg_ltos_clock_mrs_connected{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 1
@@ -29,6 +35,12 @@ meinberg_ltos_clock_mrs_connected{clock_id="clk1",host="m1000-gps.time.example.c
 meinberg_ltos_clock_mrs_locked{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 1
 meinberg_ltos_clock_mrs_locked{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 0
 meinberg_ltos_clock_mrs_locked{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 0
+
+# HELP meinberg_ltos_clock_mrs_low_jitter Whether the MRS (multi reference source) time source has low jitter (1 = low jitter, 0 = not low jitter)
+# TYPE meinberg_ltos_clock_mrs_low_jitter gauge
+meinberg_ltos_clock_mrs_low_jitter{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 1
+meinberg_ltos_clock_mrs_low_jitter{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 1
+meinberg_ltos_clock_mrs_low_jitter{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 1
 
 # HELP meinberg_ltos_clock_mrs_master Whether the MRS (multi reference source) time source is the one the clock follows (1 = master, 0 = not master)
 # TYPE meinberg_ltos_clock_mrs_master gauge
@@ -42,11 +54,23 @@ meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="m1000-gps.time.exam
 meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 1e-06
 meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 0
 
+# HELP meinberg_ltos_clock_mrs_phase_locked Whether the MRS (multi reference source) time source is phase-locked (1 = phase-locked, 0 = not phase-locked)
+# TYPE meinberg_ltos_clock_mrs_phase_locked gauge
+meinberg_ltos_clock_mrs_phase_locked{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 1
+meinberg_ltos_clock_mrs_phase_locked{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 0
+meinberg_ltos_clock_mrs_phase_locked{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 0
+
 # HELP meinberg_ltos_clock_mrs_priority Priority of the MRS (multi reference source) time source (0 = highest)
 # TYPE meinberg_ltos_clock_mrs_priority gauge
 meinberg_ltos_clock_mrs_priority{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 0
 meinberg_ltos_clock_mrs_priority{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 1
 meinberg_ltos_clock_mrs_priority{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 2
+
+# HELP meinberg_ltos_clock_mrs_settled Whether the MRS (multi reference source) time source is settled (1 = settled, 0 = not settled)
+# TYPE meinberg_ltos_clock_mrs_settled gauge
+meinberg_ltos_clock_mrs_settled{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 1
+meinberg_ltos_clock_mrs_settled{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 0
+meinberg_ltos_clock_mrs_settled{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 0
 
 # HELP meinberg_ltos_clock_mrs_signal_available Whether the MRS (multi reference source) time source delivers a signal (1 = available, 0 = not available)
 # TYPE meinberg_ltos_clock_mrs_signal_available gauge

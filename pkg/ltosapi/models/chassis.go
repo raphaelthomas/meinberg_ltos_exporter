@@ -183,6 +183,10 @@ type MRSFlags struct {
 	SignalAvailable bool `json:"signal-available"`
 	IsMaster        bool `json:"is-master"`
 	IsLocked        bool `json:"is-locked"`
+	IsAccurate      bool `json:"is-accurate"`
+	IsSettled       bool `json:"is-settled"`
+	IsPhaseLocked   bool `json:"is-phase-locked"`
+	HasLowJitter    bool `json:"low-jitter"`
 }
 
 type MRSSourceID struct {
