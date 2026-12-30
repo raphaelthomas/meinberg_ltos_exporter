@@ -3,6 +3,7 @@ package models
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 type PTPv2 struct {
@@ -14,6 +15,44 @@ type PTPInstance struct {
 	Network  *PTPNetwork   `json:"network,omitempty"`
 	Global   *PTPGlobal    `json:"global,omitempty"`
 	Datasets *PTPDatasets  `json:"datasets,omitempty"`
+	Info     *PTPInfo      `json:"info,omitempty"`
+}
+
+type PTPInfo struct {
+	MessagesReceived map[string]float64
+	MessagesSent     map[string]float64
+}
+
+// UnmarshalJSON collects the message counters by type from keys of raw form
+// "sync-msg-rx" and "sync-msg-tx", so that no list of types is assumed.
+func (i *PTPInfo) UnmarshalJSON(data []byte) error {
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return fmt.Errorf("failed to unmarshal PTP info: %w", err)
+	}
+
+	i.MessagesReceived = map[string]float64{}
+	i.MessagesSent = map[string]float64{}
+	for key, value := range raw {
+		counters := i.MessagesReceived
+		msgType, ok := strings.CutSuffix(key, "-msg-rx")
+		if !ok {
+			counters = i.MessagesSent
+			if msgType, ok = strings.CutSuffix(key, "-msg-tx"); !ok {
+				continue
+			}
+		}
+		if msgType == "" {
+			return fmt.Errorf("failed to parse PTP message counter %q: no message type", key)
+		}
+		var n float64
+		if err := json.Unmarshal(value, &n); err != nil {
+			return fmt.Errorf("failed to parse PTP message counter %q: %w", key, err)
+		}
+		counters[msgType] = n
+	}
+
+	return nil
 }
 
 // PTPInstanceID is parsed from the object ID of raw form "instance0".

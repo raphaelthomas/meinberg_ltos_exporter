@@ -521,7 +521,11 @@ func TestCollect_PTP(t *testing.T) {
 								{Instance: 0, Network: &models.PTPNetwork{PortLink: true}, Global: &models.PTPGlobal{PortState: "master"},
 									Datasets: &models.PTPDatasets{Default: &models.PTPDefaultDataset{ClockQuality: &models.PTPClockQuality{
 										ClockClass: 6, ClockAccuracy: models.TimeQuality(100 * time.Nanosecond),
-									}}}},
+									}}},
+									Info: &models.PTPInfo{
+										MessagesReceived: map[string]float64{"delayreq": 34},
+										MessagesSent:     map[string]float64{"sync": 72, "delayresp": 34},
+									}},
 								{Instance: 1, Network: &models.PTPNetwork{}, Global: &models.PTPGlobal{}},
 								{Instance: 2},
 							}},
@@ -557,6 +561,13 @@ func TestCollect_PTP(t *testing.T) {
 		},
 		"meinberg_ltos_ptp_clock_accuracy_seconds": {
 			`meinberg_ltos_ptp_clock_accuracy_seconds{host="clock1",instance="0",slot="mri1"} 1e-07`,
+		},
+		"meinberg_ltos_ptp_messages_received_total": {
+			`meinberg_ltos_ptp_messages_received_total{host="clock1",instance="0",slot="mri1",type="delayreq"} 34`,
+		},
+		"meinberg_ltos_ptp_messages_sent_total": {
+			`meinberg_ltos_ptp_messages_sent_total{host="clock1",instance="0",slot="mri1",type="delayresp"} 34`,
+			`meinberg_ltos_ptp_messages_sent_total{host="clock1",instance="0",slot="mri1",type="sync"} 72`,
 		},
 	} {
 		if got := metrics[name]; !slices.Equal(got, want) {

@@ -2,6 +2,7 @@ package models
 
 import (
 	"encoding/json"
+	"maps"
 	"testing"
 	"time"
 )
@@ -38,6 +39,51 @@ func TestPTPClockQuality_UnmarshalJSON(t *testing.T) {
 			}
 			if q.ClockClass != tt.class || time.Duration(q.ClockAccuracy) != tt.accuracy {
 				t.Errorf("got {%d, %v}, want {%d, %v}", q.ClockClass, time.Duration(q.ClockAccuracy), tt.class, tt.accuracy)
+			}
+		})
+	}
+}
+
+func TestPTPInfo_UnmarshalJSON(t *testing.T) {
+	tests := []struct {
+		name      string
+		input     string
+		received  map[string]float64
+		sent      map[string]float64
+		expectErr bool
+	}{
+		{
+			"counters by type",
+			`{"sync-msg-rx": 1, "sync-msg-rx-sec": 9, "sync-msg-tx": 2, "delayreq-msg-rx": 3,
+			  "msg-rx-total": 4, "msg-tx-total": 2, "packet-engine-utilization": 35}`,
+			map[string]float64{"sync": 1, "delayreq": 3},
+			map[string]float64{"sync": 2},
+			false,
+		},
+		{"no counters", `{"packet-engine-utilization": 35}`, map[string]float64{}, map[string]float64{}, false},
+		{"no message type", `{"-msg-rx": 1}`, nil, nil, true},
+		{"not a number", `{"sync-msg-tx": "many"}`, nil, nil, true},
+		{"not an object", `1`, nil, nil, true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var i PTPInfo
+			err := json.Unmarshal([]byte(tt.input), &i)
+			if tt.expectErr {
+				if err == nil {
+					t.Fatalf("expected error, got %+v", i)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if !maps.Equal(i.MessagesReceived, tt.received) {
+				t.Errorf("received = %v, want %v", i.MessagesReceived, tt.received)
+			}
+			if !maps.Equal(i.MessagesSent, tt.sent) {
+				t.Errorf("sent = %v, want %v", i.MessagesSent, tt.sent)
 			}
 		})
 	}

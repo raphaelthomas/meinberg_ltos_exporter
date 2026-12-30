@@ -304,6 +304,30 @@ meinberg_ltos_ptp_clock_accuracy_seconds{host="m1000-gps.time.example.com",insta
 # TYPE meinberg_ltos_ptp_clock_class gauge
 meinberg_ltos_ptp_clock_class{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 6
 
+# HELP meinberg_ltos_ptp_messages_received_total Total PTP messages of the type the instance received
+# TYPE meinberg_ltos_ptp_messages_received_total counter
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="announce"} 0
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="delayreq"} 1.412438374e+09
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="delayresp"} 0
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="followup"} 0
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="mgmnt"} 0
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="pdelayreq"} 0
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="pdelayresp"} 0
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="signalling"} 0
+meinberg_ltos_ptp_messages_received_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="sync"} 0
+
+# HELP meinberg_ltos_ptp_messages_sent_total Total PTP messages of the type the instance sent
+# TYPE meinberg_ltos_ptp_messages_sent_total counter
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="announce"} 3.6201534e+07
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="delayreq"} 0
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="delayresp"} 1.412438374e+09
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="followup"} 0
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="mgmnt"} 0
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="pdelayreq"} 0
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="pdelayresp"} 0
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="signalling"} 0
+meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="sync"} 7.2403068e+07
+
 # HELP meinberg_ltos_ptp_port_link_up PTP port link status of the instance (1 = up, 0 = down)
 # TYPE meinberg_ltos_ptp_port_link_up gauge
 meinberg_ltos_ptp_port_link_up{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 1
