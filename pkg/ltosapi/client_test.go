@@ -80,6 +80,49 @@ func TestNewClient_RejectsCredentialsInTarget(t *testing.T) {
 	}
 }
 
+func TestNewClient_RejectsNonHTTPTargetAndQueryFragment(t *testing.T) {
+	tests := []struct {
+		name    string
+		baseURL string
+		wantErr string
+	}{
+		{"ftp scheme", "ftp://clock.example.com", "scheme must be http or https"},
+		{"websocket scheme", "ws://clock.example.com", "scheme must be http or https"},
+		{"query string", "https://clock.example.com?token=secret", "must not contain a query string or fragment"},
+		{"empty query string", "https://clock.example.com?", "must not contain a query string or fragment"},
+		{"fragment", "https://clock.example.com#status", "must not contain a query string or fragment"},
+		{"path prefix is fine", "https://clock.example.com/prefix", ""},
+		{"uppercase scheme is fine", "HTTPS://clock.example.com", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			client, err := NewClient(tt.baseURL, "", "", false)
+			if tt.wantErr == "" {
+				if err != nil {
+					t.Fatalf("unexpected error for baseURL %q: %v", tt.baseURL, err)
+				}
+				if client == nil {
+					t.Error("expected non-nil client")
+				}
+				return
+			}
+			if err == nil {
+				t.Fatalf("expected error for baseURL %q, got nil", tt.baseURL)
+			}
+			if client != nil {
+				t.Error("expected nil client on error")
+			}
+			if !strings.Contains(err.Error(), tt.wantErr) {
+				t.Errorf("error = %q, want it to mention %q", err, tt.wantErr)
+			}
+			if strings.Contains(err.Error(), tt.baseURL) {
+				t.Errorf("error message echoes the target URL and may leak a query secret: %q", err)
+			}
+		})
+	}
+}
+
 func TestFetchStatus_Success(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/api/status" {

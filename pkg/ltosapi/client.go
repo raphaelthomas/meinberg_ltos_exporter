@@ -70,6 +70,17 @@ func NewClient(baseURL string, authBasicUser, authBasicPass string, ignoreSSLVer
 	if parsedURL.Scheme == "" || parsedURL.Host == "" {
 		return nil, errors.New("invalid base URL: must include URL scheme and host")
 	}
+	// url.Parse lowercases the scheme, so "HTTPS://..." is accepted here.
+	// Anything else can never be fetched by the HTTP client and would only
+	// fail on every scrape instead of at startup.
+	if parsedURL.Scheme != "http" && parsedURL.Scheme != "https" {
+		return nil, errors.New("invalid base URL: scheme must be http or https")
+	}
+	// JoinPath keeps the query string and fragment, so they would end up on
+	// the /api/status request (query) and in the target label and logs.
+	if parsedURL.ForceQuery || parsedURL.RawQuery != "" || parsedURL.Fragment != "" {
+		return nil, errors.New("invalid base URL: must not contain a query string or fragment")
+	}
 	if parsedURL.User != nil {
 		return nil, errors.New("invalid base URL: must not contain credentials, use --auth-user and --auth-pass instead")
 	}
