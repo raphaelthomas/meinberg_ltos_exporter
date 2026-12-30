@@ -74,6 +74,7 @@ Flags:
       --[no-]collector.clock     Enable clock collector. ($MEINBERG_LTOS_EXPORTER_COLLECTOR_CLOCK)
       --[no-]collector.clock-receiver
                                  Enable clock receiver collectors (GNSS + DCF77). ($MEINBERG_LTOS_EXPORTER_COLLECTOR_CLOCK_RECEIVER)
+      --[no-]collector.clock-mrs Enable clock MRS (multi reference source) collector. ($MEINBERG_LTOS_EXPORTER_COLLECTOR_CLOCK_MRS)
       --[no-]collector.ntp       Enable NTP collector. ($MEINBERG_LTOS_EXPORTER_COLLECTOR_NTP)
       --[no-]collector.power     Enable power collector. ($MEINBERG_LTOS_EXPORTER_COLLECTOR_POWER)
 ```

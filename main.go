@@ -125,6 +125,11 @@ func parseFlags() *Config {
 		Envar(envPrefix + "COLLECTOR_CLOCK_RECEIVER").
 		BoolVar(&cfg.Collector.Receiver)
 
+	app.Flag("collector.clock-mrs", "Enable clock MRS (multi reference source) collector.").
+		Default("true").
+		Envar(envPrefix + "COLLECTOR_CLOCK_MRS").
+		BoolVar(&cfg.Collector.MRS)
+
 	app.Flag("collector.ntp", "Enable NTP collector.").
 		Default("true").
 		Envar(envPrefix + "COLLECTOR_NTP").
