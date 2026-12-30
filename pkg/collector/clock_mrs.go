@@ -64,6 +64,42 @@ var (
 		),
 		valueType: prometheus.GaugeValue,
 	}
+	clkMRSAccurate = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "accurate"),
+			"Whether the MRS (multi reference source) time source is accurate (1 = accurate, 0 = not accurate)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	clkMRSSettled = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "settled"),
+			"Whether the MRS (multi reference source) time source is settled (1 = settled, 0 = not settled)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	clkMRSPhaseLocked = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "phase_locked"),
+			"Whether the MRS (multi reference source) time source is phase-locked (1 = phase-locked, 0 = not phase-locked)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	clkMRSLowJitter = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "low_jitter"),
+			"Whether the MRS (multi reference source) time source has low jitter (1 = low jitter, 0 = not low jitter)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
 )
 
 func describeMRS(ch chan<- *prometheus.Desc) {
@@ -73,6 +109,10 @@ func describeMRS(ch chan<- *prometheus.Desc) {
 	ch <- clkMRSLocked.desc
 	ch <- clkMRSSignalAvailable.desc
 	ch <- clkMRSConnected.desc
+	ch <- clkMRSAccurate.desc
+	ch <- clkMRSSettled.desc
+	ch <- clkMRSPhaseLocked.desc
+	ch <- clkMRSLowJitter.desc
 }
 
 func (c *Collector) collectMRS(ch chan<- prometheus.Metric, host string, slots []models.Slot) {
@@ -91,6 +131,10 @@ func (c *Collector) collectMRS(ch chan<- prometheus.Metric, host string, slots [
 				ch <- clkMRSLocked.mustNewConstMetric(boolToFloat64(flags.IsLocked), labels...)
 				ch <- clkMRSSignalAvailable.mustNewConstMetric(boolToFloat64(flags.SignalAvailable), labels...)
 				ch <- clkMRSConnected.mustNewConstMetric(boolToFloat64(flags.IsConnected), labels...)
+				ch <- clkMRSAccurate.mustNewConstMetric(boolToFloat64(flags.IsAccurate), labels...)
+				ch <- clkMRSSettled.mustNewConstMetric(boolToFloat64(flags.IsSettled), labels...)
+				ch <- clkMRSPhaseLocked.mustNewConstMetric(boolToFloat64(flags.IsPhaseLocked), labels...)
+				ch <- clkMRSLowJitter.mustNewConstMetric(boolToFloat64(flags.HasLowJitter), labels...)
 			}
 		}
 	})

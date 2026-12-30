@@ -442,9 +442,10 @@ func TestCollect_MRS(t *testing.T) {
 						{Type: models.SlotTypeClock, Name: "clk1", Module: &models.SlotModule{
 							MRS: []models.MRSSource{
 								{ObjectID: "priority0", Status: &models.MRSStatus{Offset: 1e-09, ID: models.MRSSourceID{Type: "gps"},
-									Flags: &models.MRSFlags{IsConnected: true, SignalAvailable: true, IsMaster: true, IsLocked: true}}},
+									Flags: &models.MRSFlags{IsConnected: true, SignalAvailable: true, IsMaster: true, IsLocked: true,
+										IsAccurate: true, IsSettled: true, IsPhaseLocked: true, HasLowJitter: true}}},
 								{ObjectID: "priority1", Status: &models.MRSStatus{Offset: -2e-06, ID: models.MRSSourceID{Type: "ntp", Instance: 1},
-									Flags: &models.MRSFlags{IsConnected: true}}},
+									Flags: &models.MRSFlags{IsConnected: true, HasLowJitter: true}}},
 								{Status: &models.MRSStatus{ID: models.MRSSourceID{Type: "osc"}}},
 								{ObjectID: "priority3"},
 							},
@@ -482,6 +483,22 @@ func TestCollect_MRS(t *testing.T) {
 		"meinberg_ltos_clock_mrs_connected": {
 			`meinberg_ltos_clock_mrs_connected{clock_id="clk1",host="clock1",instance="0",source="gps"} 1`,
 			`meinberg_ltos_clock_mrs_connected{clock_id="clk1",host="clock1",instance="1",source="ntp"} 1`,
+		},
+		"meinberg_ltos_clock_mrs_accurate": {
+			`meinberg_ltos_clock_mrs_accurate{clock_id="clk1",host="clock1",instance="0",source="gps"} 1`,
+			`meinberg_ltos_clock_mrs_accurate{clock_id="clk1",host="clock1",instance="1",source="ntp"} 0`,
+		},
+		"meinberg_ltos_clock_mrs_settled": {
+			`meinberg_ltos_clock_mrs_settled{clock_id="clk1",host="clock1",instance="0",source="gps"} 1`,
+			`meinberg_ltos_clock_mrs_settled{clock_id="clk1",host="clock1",instance="1",source="ntp"} 0`,
+		},
+		"meinberg_ltos_clock_mrs_phase_locked": {
+			`meinberg_ltos_clock_mrs_phase_locked{clock_id="clk1",host="clock1",instance="0",source="gps"} 1`,
+			`meinberg_ltos_clock_mrs_phase_locked{clock_id="clk1",host="clock1",instance="1",source="ntp"} 0`,
+		},
+		"meinberg_ltos_clock_mrs_low_jitter": {
+			`meinberg_ltos_clock_mrs_low_jitter{clock_id="clk1",host="clock1",instance="0",source="gps"} 1`,
+			`meinberg_ltos_clock_mrs_low_jitter{clock_id="clk1",host="clock1",instance="1",source="ntp"} 1`,
 		},
 	} {
 		if got := metrics[name]; !slices.Equal(got, want) {
