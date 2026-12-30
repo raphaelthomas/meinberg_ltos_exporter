@@ -226,14 +226,8 @@ func (c *Collector) Collect(ch chan<- prometheus.Metric) {
 	statusCode = http.StatusOK
 	host := status.SystemInformation.Hostname
 
-	firmware := status.Data.System.Firmware
-	arch := firmwareArch(firmware.Image, firmware.Running)
-	if arch == "" && firmware.Image != "" {
-		logger.Debug("Failed to derive firmware architecture from firmware image",
-			"firmware_image", firmware.Image, "running_firmware", firmware.Running)
-	}
 	ch <- c.buildInfo.mustNewConstMetric(1.0, c.client.Target(), host,
-		status.Data.RestAPI.Version, firmwareVersion(status.SystemInformation.Version), arch)
+		status.Data.RestAPI.Version, models.FirmwareVersion(status.SystemInformation.Version), status.Data.System.Firmware.Arch)
 
 	if c.config.System {
 		c.collectSystem(ch, host, status.SystemInformation, status.Data.System, status.Data.Chassis.Slots)

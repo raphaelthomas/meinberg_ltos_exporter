@@ -143,5 +143,10 @@ func decodeStatus(r io.Reader) (*models.StatusResponse, error) {
 	if err := json.Unmarshal(body, &data); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal status response: %w", err)
 	}
+	// Firmware fails its own decoding when incomplete, but is never decoded
+	// when the response lacks it.
+	if data.Data.System.Firmware.Arch == "" {
+		return nil, fmt.Errorf("status response has no firmware")
+	}
 	return &data, nil
 }
