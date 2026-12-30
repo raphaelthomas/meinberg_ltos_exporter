@@ -123,9 +123,7 @@ func (c *Collector) collectMRS(ch chan<- prometheus.Metric, host string, slots [
 			}
 			labels := []string{host, slot.Name, src.Status.ID.Type, strconv.Itoa(src.Status.ID.Instance)}
 			ch <- clkMRSOffset.mustNewConstMetric(src.Status.Offset, labels...)
-			if priority, ok := src.Priority(); ok {
-				ch <- clkMRSPriority.mustNewConstMetric(float64(priority), labels...)
-			}
+			ch <- clkMRSPriority.mustNewConstMetric(float64(src.Priority), labels...)
 			if flags := src.Status.Flags; flags != nil {
 				ch <- clkMRSMaster.mustNewConstMetric(boolToFloat64(flags.IsMaster), labels...)
 				ch <- clkMRSLocked.mustNewConstMetric(boolToFloat64(flags.IsLocked), labels...)
