@@ -43,6 +43,7 @@ func allEnabledConfig() collector.Config {
 		Clock:        true,
 		Receiver:     true,
 		MRS:          true,
+		PTP:          true,
 		NTP:          true,
 		Power:        true,
 	}
@@ -225,6 +226,7 @@ func TestCollect_CollectorsDisabled(t *testing.T) {
 		Clock:        false,
 		Receiver:     false,
 		MRS:          false,
+		PTP:          false,
 		NTP:          false,
 		Power:        false,
 	}
@@ -253,6 +255,7 @@ func TestCollect_CollectorsDisabled(t *testing.T) {
 		"meinberg_ltos_ntp_sys_",
 		"meinberg_ltos_ntp_peer_",
 		"meinberg_ltos_power_",
+		"meinberg_ltos_ptp_",
 	}
 
 	for name := range metrics {
@@ -497,6 +500,53 @@ func TestCollect_MRS(t *testing.T) {
 		"meinberg_ltos_clock_mrs_low_jitter": {
 			`meinberg_ltos_clock_mrs_low_jitter{clock_id="clk1",host="clock1",instance="0",source="gps"} 1`,
 			`meinberg_ltos_clock_mrs_low_jitter{clock_id="clk1",host="clock1",instance="1",source="ntp"} 1`,
+		},
+	} {
+		if got := metrics[name]; !slices.Equal(got, want) {
+			t.Errorf("%s = %v, want %v", name, got, want)
+		}
+	}
+}
+
+func TestCollect_PTP(t *testing.T) {
+	mock := &mockFetcher{
+		target: "https://clock.example.com",
+		response: &models.StatusResponse{
+			SystemInformation: models.SystemInformation{Hostname: "clock1"},
+			Data: models.StatusData{
+				Chassis: models.Chassis{
+					Slots: []models.Slot{
+						{Type: "mri", Name: "mri1", Module: &models.SlotModule{
+							PTPv2: &models.PTPv2{Instances: []models.PTPInstance{
+								{Instance: 0, Network: &models.PTPNetwork{PortLink: true}, Global: &models.PTPGlobal{PortState: "master"}},
+								{Instance: 1, Network: &models.PTPNetwork{}, Global: &models.PTPGlobal{}},
+								{Instance: 2},
+							}},
+						}},
+						{Type: "io", Name: "io1", Module: &models.SlotModule{
+							PTPv2: &models.PTPv2{Instances: []models.PTPInstance{
+								{Instance: 0, Network: &models.PTPNetwork{PortLink: true}, Global: &models.PTPGlobal{PortState: "slave"}},
+							}},
+						}},
+						{Type: "esi", Name: "esi1", Module: &models.SlotModule{}},
+						{Type: "esi", Name: "esi2"},
+					},
+				},
+			},
+		},
+	}
+	c := collector.NewCollector(allEnabledConfig(), mock, slog.New(slog.DiscardHandler))
+	metrics := collectMetrics(t, c)
+
+	for name, want := range map[string][]string{
+		"meinberg_ltos_ptp_port_state": {
+			`meinberg_ltos_ptp_port_state{host="clock1",instance="0",slot="io1",state="slave"} 1`,
+			`meinberg_ltos_ptp_port_state{host="clock1",instance="0",slot="mri1",state="master"} 1`,
+		},
+		"meinberg_ltos_ptp_port_link_up": {
+			`meinberg_ltos_ptp_port_link_up{host="clock1",instance="0",slot="io1"} 1`,
+			`meinberg_ltos_ptp_port_link_up{host="clock1",instance="0",slot="mri1"} 1`,
+			`meinberg_ltos_ptp_port_link_up{host="clock1",instance="1",slot="mri1"} 0`,
 		},
 	} {
 		if got := metrics[name]; !slices.Equal(got, want) {
