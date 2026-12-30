@@ -3,7 +3,45 @@ package models
 import (
 	"encoding/json"
 	"testing"
+	"time"
 )
+
+func TestPTPClockQuality_UnmarshalJSON(t *testing.T) {
+	tests := []struct {
+		name      string
+		input     string
+		class     uint
+		accuracy  time.Duration
+		expectErr bool
+	}{
+		{"valid", `{"clock-class": 6, "clock-accuracy": "less-than-100ns", "log-variance": 13056}`, 6, 100 * time.Nanosecond, false},
+		{"missing class", `{"clock-accuracy": "less-than-100ns"}`, 0, 0, true},
+		{"missing accuracy", `{"clock-class": 6}`, 0, 0, true},
+		{"null accuracy", `{"clock-class": 6, "clock-accuracy": null}`, 0, 0, true},
+		{"invalid accuracy", `{"clock-class": 6, "clock-accuracy": "not-a-duration"}`, 0, 0, true},
+		{"negative class", `{"clock-class": -1, "clock-accuracy": "less-than-100ns"}`, 0, 0, true},
+		{"not an object", `6`, 0, 0, true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var q PTPClockQuality
+			err := json.Unmarshal([]byte(tt.input), &q)
+			if tt.expectErr {
+				if err == nil {
+					t.Fatalf("expected error, got %+v", q)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if q.ClockClass != tt.class || time.Duration(q.ClockAccuracy) != tt.accuracy {
+				t.Errorf("got {%d, %v}, want {%d, %v}", q.ClockClass, time.Duration(q.ClockAccuracy), tt.class, tt.accuracy)
+			}
+		})
+	}
+}
 
 func TestPTPInstanceID_UnmarshalJSON(t *testing.T) {
 	tests := []struct {

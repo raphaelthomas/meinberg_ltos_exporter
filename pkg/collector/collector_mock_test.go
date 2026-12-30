@@ -518,14 +518,18 @@ func TestCollect_PTP(t *testing.T) {
 					Slots: []models.Slot{
 						{Type: "mri", Name: "mri1", Module: &models.SlotModule{
 							PTPv2: &models.PTPv2{Instances: []models.PTPInstance{
-								{Instance: 0, Network: &models.PTPNetwork{PortLink: true}, Global: &models.PTPGlobal{PortState: "master"}},
+								{Instance: 0, Network: &models.PTPNetwork{PortLink: true}, Global: &models.PTPGlobal{PortState: "master"},
+									Datasets: &models.PTPDatasets{Default: &models.PTPDefaultDataset{ClockQuality: &models.PTPClockQuality{
+										ClockClass: 6, ClockAccuracy: models.TimeQuality(100 * time.Nanosecond),
+									}}}},
 								{Instance: 1, Network: &models.PTPNetwork{}, Global: &models.PTPGlobal{}},
 								{Instance: 2},
 							}},
 						}},
 						{Type: "io", Name: "io1", Module: &models.SlotModule{
 							PTPv2: &models.PTPv2{Instances: []models.PTPInstance{
-								{Instance: 0, Network: &models.PTPNetwork{PortLink: true}, Global: &models.PTPGlobal{PortState: "slave"}},
+								{Instance: 0, Network: &models.PTPNetwork{PortLink: true}, Global: &models.PTPGlobal{PortState: "slave"},
+									Datasets: &models.PTPDatasets{Default: &models.PTPDefaultDataset{}}},
 							}},
 						}},
 						{Type: "esi", Name: "esi1", Module: &models.SlotModule{}},
@@ -547,6 +551,12 @@ func TestCollect_PTP(t *testing.T) {
 			`meinberg_ltos_ptp_port_link_up{host="clock1",instance="0",slot="io1"} 1`,
 			`meinberg_ltos_ptp_port_link_up{host="clock1",instance="0",slot="mri1"} 1`,
 			`meinberg_ltos_ptp_port_link_up{host="clock1",instance="1",slot="mri1"} 0`,
+		},
+		"meinberg_ltos_ptp_clock_class": {
+			`meinberg_ltos_ptp_clock_class{host="clock1",instance="0",slot="mri1"} 6`,
+		},
+		"meinberg_ltos_ptp_clock_accuracy_seconds": {
+			`meinberg_ltos_ptp_clock_accuracy_seconds{host="clock1",instance="0",slot="mri1"} 1e-07`,
 		},
 	} {
 		if got := metrics[name]; !slices.Equal(got, want) {

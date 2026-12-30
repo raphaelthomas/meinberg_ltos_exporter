@@ -296,6 +296,14 @@ meinberg_ltos_power_supply_installed{host="m1000-gps.time.example.com",slot="pwr
 meinberg_ltos_power_supply_running{host="m1000-gps.time.example.com",slot="pwr1"} 1
 meinberg_ltos_power_supply_running{host="m1000-gps.time.example.com",slot="pwr2"} 1
 
+# HELP meinberg_ltos_ptp_clock_accuracy_seconds Upper bound in seconds on the PTP clock accuracy the instance announces as its own
+# TYPE meinberg_ltos_ptp_clock_accuracy_seconds gauge
+meinberg_ltos_ptp_clock_accuracy_seconds{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 1e-07
+
+# HELP meinberg_ltos_ptp_clock_class PTP clock class the instance announces as its own
+# TYPE meinberg_ltos_ptp_clock_class gauge
+meinberg_ltos_ptp_clock_class{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 6
+
 # HELP meinberg_ltos_ptp_port_link_up PTP port link status of the instance (1 = up, 0 = down)
 # TYPE meinberg_ltos_ptp_port_link_up gauge
 meinberg_ltos_ptp_port_link_up{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 1
