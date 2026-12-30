@@ -60,6 +60,7 @@ func TestCollector(t *testing.T) {
 				Storage:      true,
 				Clock:        true,
 				Receiver:     true,
+				MRS:          true,
 				NTP:          true,
 				Power:        true,
 			}

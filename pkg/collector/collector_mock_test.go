@@ -42,6 +42,7 @@ func allEnabledConfig() collector.Config {
 		Storage:      true,
 		Clock:        true,
 		Receiver:     true,
+		MRS:          true,
 		NTP:          true,
 		Power:        true,
 	}
@@ -226,6 +227,7 @@ func TestCollect_CollectorsDisabled(t *testing.T) {
 		Storage:      false,
 		Clock:        false,
 		Receiver:     false,
+		MRS:          false,
 		NTP:          false,
 		Power:        false,
 	}
@@ -250,6 +252,7 @@ func TestCollect_CollectorsDisabled(t *testing.T) {
 		"meinberg_ltos_clock_",
 		"meinberg_ltos_clock_receiver_gnss_",
 		"meinberg_ltos_clock_receiver_dcf77_",
+		"meinberg_ltos_clock_mrs_",
 		"meinberg_ltos_ntp_sys_",
 		"meinberg_ltos_ntp_peer_",
 		"meinberg_ltos_power_",
@@ -425,6 +428,38 @@ func TestCollect_PowerSupplies(t *testing.T) {
 	// Power budget metrics need system.power, which this response lacks
 	if _, ok := metrics["meinberg_ltos_power_consumption_watts"]; ok {
 		t.Error("did not expect power_consumption_watts without system.power")
+	}
+}
+
+func TestCollect_MRS(t *testing.T) {
+	mock := &mockFetcher{
+		target: "https://clock.example.com",
+		response: &models.StatusResponse{
+			SystemInformation: models.SystemInformation{Hostname: "clock1"},
+			Data: models.StatusData{
+				Chassis: models.Chassis{
+					Slots: []models.Slot{
+						{Type: models.SlotTypeClock, Name: "clk1", Module: &models.SlotModule{
+							MRS: []models.MRSSource{
+								{Status: &models.MRSStatus{Offset: 1e-09, ID: models.MRSSourceID{Type: "gps"}}},
+								{Status: &models.MRSStatus{Offset: -2e-06, ID: models.MRSSourceID{Type: "ntp", Instance: 1}}},
+								{},
+							},
+						}},
+					},
+				},
+			},
+		},
+	}
+	c := collector.NewCollector(allEnabledConfig(), mock, slog.New(slog.DiscardHandler))
+	metrics := collectMetrics(t, c)
+
+	want := []string{
+		`meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="clock1",instance="0",source="gps"} 1e-09`,
+		`meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="clock1",instance="1",source="ntp"} -2e-06`,
+	}
+	if got := metrics["meinberg_ltos_clock_mrs_offset_seconds"]; !slices.Equal(got, want) {
+		t.Errorf("clock_mrs_offset_seconds = %v, want %v", got, want)
 	}
 }
 

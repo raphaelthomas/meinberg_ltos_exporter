@@ -18,6 +18,12 @@ meinberg_ltos_clock_estimated_time_quality_seconds{clock_id="clk1",host="m1000-g
 # TYPE meinberg_ltos_clock_info gauge
 meinberg_ltos_clock_info{clock_id="clk1",host="m1000-gps.time.example.com",model="gps182",oscillator_type="ocxo-dhq",serial_number="000000000003",software_revision="v2.82"} 1
 
+# HELP meinberg_ltos_clock_mrs_offset_seconds Offset in seconds between the MRS (multi reference source) time source and the clock
+# TYPE meinberg_ltos_clock_mrs_offset_seconds gauge
+meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="gps"} 1e-09
+meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="ntp"} 1e-06
+meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="m1000-gps.time.example.com",instance="0",source="osc"} 0
+
 # HELP meinberg_ltos_clock_oscillator_warmed_up Meinberg clock oscillator warmed up status (1 = warmed up, 0 = not warmed up)
 # TYPE meinberg_ltos_clock_oscillator_warmed_up gauge
 meinberg_ltos_clock_oscillator_warmed_up{clock_id="clk1",host="m1000-gps.time.example.com"} 1

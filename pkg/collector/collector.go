@@ -43,6 +43,7 @@ type Config struct {
 	Storage      bool
 	Clock        bool
 	Receiver     bool
+	MRS          bool
 	NTP          bool
 	Power        bool
 }
@@ -82,6 +83,9 @@ func NewCollector(config Config, client StatusFetcher, logger *slog.Logger) *Col
 	}
 	if !config.Receiver {
 		logger.Info("Collector disabled", "collector", "clock-receiver")
+	}
+	if !config.MRS {
+		logger.Info("Collector disabled", "collector", "clock-mrs")
 	}
 	if !config.NTP {
 		logger.Info("Collector disabled", "collector", "ntp")
@@ -168,6 +172,9 @@ func (c *Collector) Describe(ch chan<- *prometheus.Desc) {
 		describeReceiverGNSS(ch)
 		describeReceiverDCF77(ch)
 	}
+	if c.config.MRS {
+		describeMRS(ch)
+	}
 	if c.config.NTP {
 		describeNTP(ch)
 	}
@@ -252,6 +259,9 @@ func (c *Collector) Collect(ch chan<- prometheus.Metric) {
 	if c.config.Receiver {
 		c.collectReceiverGNSS(ch, host, status.Data.Chassis.Slots)
 		c.collectReceiverDCF77(ch, host, status.Data.Chassis.Slots)
+	}
+	if c.config.MRS {
+		c.collectMRS(ch, host, status.Data.Chassis.Slots)
 	}
 
 	logger.Debug("Done collecting metrics from Meinberg LTOS device", "target", c.client.Target(), "host", host)

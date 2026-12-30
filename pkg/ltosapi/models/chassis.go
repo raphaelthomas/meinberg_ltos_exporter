@@ -34,6 +34,8 @@ type SlotModule struct {
 
 	DCF77 *DCF77 `json:"dcf77,omitempty"`
 
+	MRS []MRSSource `json:"mrs,omitempty"`
+
 	PowerAvailable *bool `json:"power-available,omitempty"`
 }
 
@@ -148,6 +150,20 @@ type Receiver struct {
 	IsTracking     bool `json:"tracking"`
 	IsColdBooting  bool `json:"cold-boot"`
 	IsWarmBooting  bool `json:"warm-boot"`
+}
+
+type MRSSource struct {
+	Status *MRSStatus `json:"status,omitempty"`
+}
+
+type MRSStatus struct {
+	Offset float64     `json:"offset"`
+	ID     MRSSourceID `json:"id"`
+}
+
+type MRSSourceID struct {
+	Type     string `json:"type"`
+	Instance int    `json:"instance"`
 }
 
 type DCF77 struct {
