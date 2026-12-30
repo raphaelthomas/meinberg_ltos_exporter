@@ -37,6 +37,8 @@ type SlotModule struct {
 
 	MRS []MRSSource `json:"mrs,omitempty"`
 
+	PTPv2 *PTPv2 `json:"ptpv2,omitempty"`
+
 	PowerAvailable *bool `json:"power-available,omitempty"`
 }
 
@@ -163,23 +165,34 @@ type MRSSource struct {
 type MRSPriority uint
 
 func (p *MRSPriority) UnmarshalJSON(data []byte) error {
-	var raw string
-	if err := json.Unmarshal(data, &raw); err != nil {
-		return fmt.Errorf("failed to unmarshal MRS priority: %w", err)
-	}
-
-	n, ok := strings.CutPrefix(raw, "priority")
-	if !ok {
-		return fmt.Errorf("failed to parse MRS priority %q", raw)
-	}
-	v, err := strconv.ParseUint(n, 10, 0)
+	v, err := parseObjectIDIndex(data, "priority", "MRS priority")
 	if err != nil {
-		return fmt.Errorf("failed to parse MRS priority %q: %w", raw, err)
+		return err
 	}
 
 	*p = MRSPriority(v)
 
 	return nil
+}
+
+// parseObjectIDIndex parses the number of an object ID of raw form
+// "<prefix>N", such as "priority0" or "instance0".
+func parseObjectIDIndex(data []byte, prefix, name string) (uint, error) {
+	var raw string
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return 0, fmt.Errorf("failed to unmarshal %s: %w", name, err)
+	}
+
+	n, ok := strings.CutPrefix(raw, prefix)
+	if !ok {
+		return 0, fmt.Errorf("failed to parse %s %q", name, raw)
+	}
+	v, err := strconv.ParseUint(n, 10, 0)
+	if err != nil {
+		return 0, fmt.Errorf("failed to parse %s %q: %w", name, raw, err)
+	}
+
+	return uint(v), nil
 }
 
 type MRSStatus struct {

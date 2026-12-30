@@ -296,6 +296,14 @@ meinberg_ltos_power_supply_installed{host="m1000-gps.time.example.com",slot="pwr
 meinberg_ltos_power_supply_running{host="m1000-gps.time.example.com",slot="pwr1"} 1
 meinberg_ltos_power_supply_running{host="m1000-gps.time.example.com",slot="pwr2"} 1
 
+# HELP meinberg_ltos_ptp_port_link_up PTP port link status of the instance (1 = up, 0 = down)
+# TYPE meinberg_ltos_ptp_port_link_up gauge
+meinberg_ltos_ptp_port_link_up{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 1
+
+# HELP meinberg_ltos_ptp_port_state PTP port state of the instance as a label, as the device reports it
+# TYPE meinberg_ltos_ptp_port_state gauge
+meinberg_ltos_ptp_port_state{host="m1000-gps.time.example.com",instance="0",slot="mri1",state="master"} 1
+
 # HELP meinberg_ltos_scrape_duration_seconds Duration of the scrape of the Meinberg LTOS device in seconds
 # TYPE meinberg_ltos_scrape_duration_seconds gauge
 meinberg_ltos_scrape_duration_seconds{target="http://localhost"} 0
