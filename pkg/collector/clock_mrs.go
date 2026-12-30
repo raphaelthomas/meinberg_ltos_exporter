@@ -28,11 +28,51 @@ var (
 		),
 		valueType: prometheus.GaugeValue,
 	}
+	clkMRSMaster = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "master"),
+			"Whether the MRS (multi reference source) time source is the one the clock follows (1 = master, 0 = not master)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	clkMRSLocked = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "locked"),
+			"Whether the MRS (multi reference source) time source is locked (1 = locked, 0 = not locked)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	clkMRSSignalAvailable = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "signal_available"),
+			"Whether the MRS (multi reference source) time source delivers a signal (1 = available, 0 = not available)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	clkMRSConnected = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "connected"),
+			"Whether the MRS (multi reference source) time source is connected (1 = connected, 0 = not connected)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
 )
 
 func describeMRS(ch chan<- *prometheus.Desc) {
 	ch <- clkMRSOffset.desc
 	ch <- clkMRSPriority.desc
+	ch <- clkMRSMaster.desc
+	ch <- clkMRSLocked.desc
+	ch <- clkMRSSignalAvailable.desc
+	ch <- clkMRSConnected.desc
 }
 
 func (c *Collector) collectMRS(ch chan<- prometheus.Metric, host string, slots []models.Slot) {
@@ -45,6 +85,12 @@ func (c *Collector) collectMRS(ch chan<- prometheus.Metric, host string, slots [
 			ch <- clkMRSOffset.mustNewConstMetric(src.Status.Offset, labels...)
 			if priority, ok := src.Priority(); ok {
 				ch <- clkMRSPriority.mustNewConstMetric(float64(priority), labels...)
+			}
+			if flags := src.Status.Flags; flags != nil {
+				ch <- clkMRSMaster.mustNewConstMetric(boolToFloat64(flags.IsMaster), labels...)
+				ch <- clkMRSLocked.mustNewConstMetric(boolToFloat64(flags.IsLocked), labels...)
+				ch <- clkMRSSignalAvailable.mustNewConstMetric(boolToFloat64(flags.SignalAvailable), labels...)
+				ch <- clkMRSConnected.mustNewConstMetric(boolToFloat64(flags.IsConnected), labels...)
 			}
 		}
 	})

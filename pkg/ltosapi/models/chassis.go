@@ -175,6 +175,14 @@ func (s MRSSource) Priority() (int, bool) {
 type MRSStatus struct {
 	Offset float64     `json:"offset"`
 	ID     MRSSourceID `json:"id"`
+	Flags  *MRSFlags   `json:"mrs-flags,omitempty"`
+}
+
+type MRSFlags struct {
+	IsConnected     bool `json:"is-connected"`
+	SignalAvailable bool `json:"signal-available"`
+	IsMaster        bool `json:"is-master"`
+	IsLocked        bool `json:"is-locked"`
 }
 
 type MRSSourceID struct {
