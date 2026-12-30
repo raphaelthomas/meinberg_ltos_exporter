@@ -88,6 +88,11 @@ arguments.
 The exporter supports Basic Authentication. Ensure the user has the "info"
 access level (lowest permission level) configured on the LTOS device.
 
+## Examples
+
+- Grafana dashboard:
+  [examples/grafana/mbg-ltos-ref-clocks.json](examples/grafana/mbg-ltos-ref-clocks.json)
+
 ## Build
 
 To build the exporter, run the following command, which will create an
