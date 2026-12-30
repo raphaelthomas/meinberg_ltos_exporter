@@ -1,5 +1,10 @@
 package models
 
+import (
+	"encoding/json"
+	"fmt"
+)
+
 type PTPv2 struct {
 	Instances []PTPInstance `json:"instances"`
 }
@@ -8,6 +13,7 @@ type PTPInstance struct {
 	Instance PTPInstanceID `json:"object-id"`
 	Network  *PTPNetwork   `json:"network,omitempty"`
 	Global   *PTPGlobal    `json:"global,omitempty"`
+	Datasets *PTPDatasets  `json:"datasets,omitempty"`
 }
 
 // PTPInstanceID is parsed from the object ID of raw form "instance0".
@@ -30,4 +36,40 @@ type PTPNetwork struct {
 
 type PTPGlobal struct {
 	PortState string `json:"port-state"`
+}
+
+type PTPDatasets struct {
+	Default *PTPDefaultDataset `json:"default,omitempty"`
+}
+
+type PTPDefaultDataset struct {
+	ClockQuality *PTPClockQuality `json:"clock-quality,omitempty"`
+}
+
+type PTPClockQuality struct {
+	ClockClass    uint
+	ClockAccuracy TimeQuality
+}
+
+// UnmarshalJSON fails on a missing class or accuracy, which would otherwise
+// read as 0, a perfect accuracy.
+func (q *PTPClockQuality) UnmarshalJSON(data []byte) error {
+	var raw struct {
+		ClockClass    *uint        `json:"clock-class"`
+		ClockAccuracy *TimeQuality `json:"clock-accuracy"`
+	}
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return fmt.Errorf("failed to unmarshal PTP clock quality: %w", err)
+	}
+	if raw.ClockClass == nil {
+		return fmt.Errorf("failed to parse PTP clock quality: clock class is missing")
+	}
+	if raw.ClockAccuracy == nil {
+		return fmt.Errorf("failed to parse PTP clock quality: clock accuracy is missing")
+	}
+
+	q.ClockClass = *raw.ClockClass
+	q.ClockAccuracy = *raw.ClockAccuracy
+
+	return nil
 }
