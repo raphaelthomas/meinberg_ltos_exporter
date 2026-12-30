@@ -154,22 +154,32 @@ type Receiver struct {
 }
 
 type MRSSource struct {
-	ObjectID string     `json:"object-id"`
-	Status   *MRSStatus `json:"status,omitempty"`
+	Priority MRSPriority `json:"object-id"`
+	Status   *MRSStatus  `json:"status,omitempty"`
 }
 
-// Priority returns the source's priority, which the API only reports as part
-// of the object ID (e.g. "priority0").
-func (s MRSSource) Priority() (int, bool) {
-	n, ok := strings.CutPrefix(s.ObjectID, "priority")
+// MRSPriority is parsed from the object ID of raw form "priority0", the only
+// place the API reports it.
+type MRSPriority uint
+
+func (p *MRSPriority) UnmarshalJSON(data []byte) error {
+	var raw string
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return fmt.Errorf("failed to unmarshal MRS priority: %w", err)
+	}
+
+	n, ok := strings.CutPrefix(raw, "priority")
 	if !ok {
-		return 0, false
+		return fmt.Errorf("failed to parse MRS priority %q", raw)
 	}
-	p, err := strconv.Atoi(n)
+	v, err := strconv.ParseUint(n, 10, 0)
 	if err != nil {
-		return 0, false
+		return fmt.Errorf("failed to parse MRS priority %q: %w", raw, err)
 	}
-	return p, true
+
+	*p = MRSPriority(v)
+
+	return nil
 }
 
 type MRSStatus struct {

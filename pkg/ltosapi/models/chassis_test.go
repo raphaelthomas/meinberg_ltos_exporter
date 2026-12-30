@@ -105,25 +105,39 @@ func TestSlotModule_GNSSReceiver(t *testing.T) {
 	}
 }
 
-func TestMRSSource_Priority(t *testing.T) {
+func TestMRSPriority_UnmarshalJSON(t *testing.T) {
 	tests := []struct {
-		objectID string
-		want     int
-		ok       bool
+		name      string
+		input     string
+		expected  MRSPriority
+		expectErr bool
 	}{
-		{"priority0", 0, true},
-		{"priority12", 12, true},
-		{"priority", 0, false},
-		{"priorityX", 0, false},
-		{"source0", 0, false},
-		{"", 0, false},
+		{"zero", `"priority0"`, 0, false},
+		{"multi-digit", `"priority12"`, 12, false},
+		{"no number", `"priority"`, 0, true},
+		{"not a number", `"priorityX"`, 0, true},
+		{"negative", `"priority-1"`, 0, true},
+		{"signed", `"priority+1"`, 0, true},
+		{"wrong prefix", `"source0"`, 0, true},
+		{"empty", `""`, 0, true},
+		{"not a string", `0`, 0, true},
 	}
 
 	for _, tt := range tests {
-		t.Run(tt.objectID, func(t *testing.T) {
-			got, ok := MRSSource{ObjectID: tt.objectID}.Priority()
-			if got != tt.want || ok != tt.ok {
-				t.Errorf("Priority() = (%d, %v), want (%d, %v)", got, ok, tt.want, tt.ok)
+		t.Run(tt.name, func(t *testing.T) {
+			var p MRSPriority
+			err := json.Unmarshal([]byte(tt.input), &p)
+			if tt.expectErr {
+				if err == nil {
+					t.Fatal("expected error, got nil")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if p != tt.expected {
+				t.Errorf("got %d, want %d", p, tt.expected)
 			}
 		})
 	}
