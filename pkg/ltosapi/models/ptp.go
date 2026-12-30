@@ -21,6 +21,11 @@ type PTPInstance struct {
 type PTPInfo struct {
 	MessagesReceived map[string]float64
 	MessagesSent     map[string]float64
+
+	UnicastClients             float64
+	UnicastClientsMax          float64
+	PacketEngineUtilization    float64
+	PacketEngineUtilizationMax float64
 }
 
 // UnmarshalJSON collects the message counters by type from keys of raw form
@@ -29,6 +34,21 @@ func (i *PTPInfo) UnmarshalJSON(data []byte) error {
 	var raw map[string]json.RawMessage
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return fmt.Errorf("failed to unmarshal PTP info: %w", err)
+	}
+
+	for key, dst := range map[string]*float64{
+		"unicast-client-utilization":     &i.UnicastClients,
+		"unicast-client-utilization-max": &i.UnicastClientsMax,
+		"packet-engine-utilization":      &i.PacketEngineUtilization,
+		"packet-engine-utilization-max":  &i.PacketEngineUtilizationMax,
+	} {
+		value, ok := raw[key]
+		if !ok || string(value) == "null" {
+			return fmt.Errorf("failed to parse PTP info: %q is missing", key)
+		}
+		if err := json.Unmarshal(value, dst); err != nil {
+			return fmt.Errorf("failed to parse PTP info %q: %w", key, err)
+		}
 	}
 
 	i.MessagesReceived = map[string]float64{}
