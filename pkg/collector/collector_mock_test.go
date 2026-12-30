@@ -162,7 +162,7 @@ func TestCollect_DeviceReachable(t *testing.T) {
 					UptimeSeconds: 12345,
 					CPULoad:       models.CPULoad{Load1: 0.1, Load5: 0.2, Load15: 0.3},
 					Memory:        models.Memory{Total: 228428 * 1024, Free: 161732 * 1024},
-					Firmware: models.Firmware{Arch: "x32"},
+					Firmware:      models.Firmware{Arch: "x32"},
 				},
 			},
 		},
@@ -525,6 +525,8 @@ func TestCollect_PTP(t *testing.T) {
 									Info: &models.PTPInfo{
 										MessagesReceived: map[string]float64{"delayreq": 34},
 										MessagesSent:     map[string]float64{"sync": 72, "delayresp": 34},
+										UnicastClients:   3, UnicastClientsMax: 256,
+										PacketEngineUtilization: 35, PacketEngineUtilizationMax: 32768,
 									}},
 								{Instance: 1, Network: &models.PTPNetwork{}, Global: &models.PTPGlobal{}},
 								{Instance: 2},
@@ -568,6 +570,18 @@ func TestCollect_PTP(t *testing.T) {
 		"meinberg_ltos_ptp_messages_sent_total": {
 			`meinberg_ltos_ptp_messages_sent_total{host="clock1",instance="0",slot="mri1",type="delayresp"} 34`,
 			`meinberg_ltos_ptp_messages_sent_total{host="clock1",instance="0",slot="mri1",type="sync"} 72`,
+		},
+		"meinberg_ltos_ptp_unicast_clients": {
+			`meinberg_ltos_ptp_unicast_clients{host="clock1",instance="0",slot="mri1"} 3`,
+		},
+		"meinberg_ltos_ptp_unicast_clients_max": {
+			`meinberg_ltos_ptp_unicast_clients_max{host="clock1",instance="0",slot="mri1"} 256`,
+		},
+		"meinberg_ltos_ptp_packet_engine_utilization": {
+			`meinberg_ltos_ptp_packet_engine_utilization{host="clock1",instance="0",slot="mri1"} 35`,
+		},
+		"meinberg_ltos_ptp_packet_engine_utilization_max": {
+			`meinberg_ltos_ptp_packet_engine_utilization_max{host="clock1",instance="0",slot="mri1"} 32768`,
 		},
 	} {
 		if got := metrics[name]; !slices.Equal(got, want) {

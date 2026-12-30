@@ -64,6 +64,42 @@ var (
 		),
 		valueType: prometheus.CounterValue,
 	}
+	ptpUnicastClients = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, ptpSubsystem, "unicast_clients"),
+			"PTP unicast client utilization of the instance",
+			[]string{"host", "slot", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	ptpUnicastClientsMax = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, ptpSubsystem, "unicast_clients_max"),
+			"Maximum PTP unicast client utilization of the instance",
+			[]string{"host", "slot", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	ptpPacketEngineUtilization = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, ptpSubsystem, "packet_engine_utilization"),
+			"PTP packet engine utilization of the instance",
+			[]string{"host", "slot", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
+	ptpPacketEngineUtilizationMax = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, ptpSubsystem, "packet_engine_utilization_max"),
+			"Maximum PTP packet engine utilization of the instance",
+			[]string{"host", "slot", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
 )
 
 func describePTP(ch chan<- *prometheus.Desc) {
@@ -73,6 +109,10 @@ func describePTP(ch chan<- *prometheus.Desc) {
 	ch <- ptpClockAccuracy.desc
 	ch <- ptpMessagesReceived.desc
 	ch <- ptpMessagesSent.desc
+	ch <- ptpUnicastClients.desc
+	ch <- ptpUnicastClientsMax.desc
+	ch <- ptpPacketEngineUtilization.desc
+	ch <- ptpPacketEngineUtilizationMax.desc
 }
 
 func (c *Collector) collectPTP(ch chan<- prometheus.Metric, host string, slots []models.Slot) {
@@ -100,6 +140,10 @@ func (c *Collector) collectPTP(ch chan<- prometheus.Metric, host string, slots [
 				for msgType, n := range inst.Info.MessagesSent {
 					ch <- ptpMessagesSent.mustNewConstMetric(n, host, slot.Name, instance, msgType)
 				}
+				ch <- ptpUnicastClients.mustNewConstMetric(inst.Info.UnicastClients, host, slot.Name, instance)
+				ch <- ptpUnicastClientsMax.mustNewConstMetric(inst.Info.UnicastClientsMax, host, slot.Name, instance)
+				ch <- ptpPacketEngineUtilization.mustNewConstMetric(inst.Info.PacketEngineUtilization, host, slot.Name, instance)
+				ch <- ptpPacketEngineUtilizationMax.mustNewConstMetric(inst.Info.PacketEngineUtilizationMax, host, slot.Name, instance)
 			}
 		}
 	}

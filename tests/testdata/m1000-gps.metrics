@@ -328,6 +328,14 @@ meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance
 meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="signalling"} 0
 meinberg_ltos_ptp_messages_sent_total{host="m1000-gps.time.example.com",instance="0",slot="mri1",type="sync"} 7.2403068e+07
 
+# HELP meinberg_ltos_ptp_packet_engine_utilization PTP packet engine utilization of the instance
+# TYPE meinberg_ltos_ptp_packet_engine_utilization gauge
+meinberg_ltos_ptp_packet_engine_utilization{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 35
+
+# HELP meinberg_ltos_ptp_packet_engine_utilization_max Maximum PTP packet engine utilization of the instance
+# TYPE meinberg_ltos_ptp_packet_engine_utilization_max gauge
+meinberg_ltos_ptp_packet_engine_utilization_max{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 32768
+
 # HELP meinberg_ltos_ptp_port_link_up PTP port link status of the instance (1 = up, 0 = down)
 # TYPE meinberg_ltos_ptp_port_link_up gauge
 meinberg_ltos_ptp_port_link_up{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 1
@@ -335,6 +343,14 @@ meinberg_ltos_ptp_port_link_up{host="m1000-gps.time.example.com",instance="0",sl
 # HELP meinberg_ltos_ptp_port_state PTP port state of the instance as a label, as the device reports it
 # TYPE meinberg_ltos_ptp_port_state gauge
 meinberg_ltos_ptp_port_state{host="m1000-gps.time.example.com",instance="0",slot="mri1",state="master"} 1
+
+# HELP meinberg_ltos_ptp_unicast_clients PTP unicast client utilization of the instance
+# TYPE meinberg_ltos_ptp_unicast_clients gauge
+meinberg_ltos_ptp_unicast_clients{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 0
+
+# HELP meinberg_ltos_ptp_unicast_clients_max Maximum PTP unicast client utilization of the instance
+# TYPE meinberg_ltos_ptp_unicast_clients_max gauge
+meinberg_ltos_ptp_unicast_clients_max{host="m1000-gps.time.example.com",instance="0",slot="mri1"} 256
 
 # HELP meinberg_ltos_scrape_duration_seconds Duration of the scrape of the Meinberg LTOS device in seconds
 # TYPE meinberg_ltos_scrape_duration_seconds gauge

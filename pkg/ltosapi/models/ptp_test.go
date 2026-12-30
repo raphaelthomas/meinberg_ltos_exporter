@@ -44,6 +44,10 @@ func TestPTPClockQuality_UnmarshalJSON(t *testing.T) {
 	}
 }
 
+// ptpUtilization holds the utilization keys every PTP info must have.
+const ptpUtilization = `"unicast-client-utilization": 0, "unicast-client-utilization-max": 256,
+	"packet-engine-utilization": 35, "packet-engine-utilization-max": 32768`
+
 func TestPTPInfo_UnmarshalJSON(t *testing.T) {
 	tests := []struct {
 		name      string
@@ -55,14 +59,14 @@ func TestPTPInfo_UnmarshalJSON(t *testing.T) {
 		{
 			"counters by type",
 			`{"sync-msg-rx": 1, "sync-msg-rx-sec": 9, "sync-msg-tx": 2, "delayreq-msg-rx": 3,
-			  "msg-rx-total": 4, "msg-tx-total": 2, "packet-engine-utilization": 35}`,
+			  "msg-rx-total": 4, "msg-tx-total": 2, ` + ptpUtilization + `}`,
 			map[string]float64{"sync": 1, "delayreq": 3},
 			map[string]float64{"sync": 2},
 			false,
 		},
-		{"no counters", `{"packet-engine-utilization": 35}`, map[string]float64{}, map[string]float64{}, false},
-		{"no message type", `{"-msg-rx": 1}`, nil, nil, true},
-		{"not a number", `{"sync-msg-tx": "many"}`, nil, nil, true},
+		{"no counters", `{` + ptpUtilization + `}`, map[string]float64{}, map[string]float64{}, false},
+		{"no message type", `{"-msg-rx": 1, ` + ptpUtilization + `}`, nil, nil, true},
+		{"not a number", `{"sync-msg-tx": "many", ` + ptpUtilization + `}`, nil, nil, true},
 		{"not an object", `1`, nil, nil, true},
 	}
 
@@ -86,6 +90,30 @@ func TestPTPInfo_UnmarshalJSON(t *testing.T) {
 				t.Errorf("sent = %v, want %v", i.MessagesSent, tt.sent)
 			}
 		})
+	}
+}
+
+func TestPTPInfo_Utilization(t *testing.T) {
+	var i PTPInfo
+	if err := json.Unmarshal([]byte(`{`+ptpUtilization+`}`), &i); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if i.UnicastClients != 0 || i.UnicastClientsMax != 256 ||
+		i.PacketEngineUtilization != 35 || i.PacketEngineUtilizationMax != 32768 {
+		t.Errorf("got %+v, want unicast 0 of 256, packet engine 35 of 32768", i)
+	}
+
+	for _, input := range []string{
+		`{"unicast-client-utilization-max": 256, "packet-engine-utilization": 35, "packet-engine-utilization-max": 32768}`,
+		`{"unicast-client-utilization": null, "unicast-client-utilization-max": 256,
+		  "packet-engine-utilization": 35, "packet-engine-utilization-max": 32768}`,
+		`{"unicast-client-utilization": "none", "unicast-client-utilization-max": 256,
+		  "packet-engine-utilization": 35, "packet-engine-utilization-max": 32768}`,
+	} {
+		var i PTPInfo
+		if err := json.Unmarshal([]byte(input), &i); err == nil {
+			t.Errorf("expected error for %s, got %+v", input, i)
+		}
 	}
 }
 
