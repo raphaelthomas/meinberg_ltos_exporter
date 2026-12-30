@@ -19,10 +19,20 @@ var (
 		),
 		valueType: prometheus.GaugeValue,
 	}
+	clkMRSPriority = typedDesc{
+		desc: prometheus.NewDesc(
+			prometheus.BuildFQName(MetricNamespace, mrsSubsystem, "priority"),
+			"Priority of the MRS (multi reference source) time source (0 = highest)",
+			[]string{"host", "clock_id", "source", "instance"},
+			nil,
+		),
+		valueType: prometheus.GaugeValue,
+	}
 )
 
 func describeMRS(ch chan<- *prometheus.Desc) {
 	ch <- clkMRSOffset.desc
+	ch <- clkMRSPriority.desc
 }
 
 func (c *Collector) collectMRS(ch chan<- prometheus.Metric, host string, slots []models.Slot) {
@@ -31,8 +41,11 @@ func (c *Collector) collectMRS(ch chan<- prometheus.Metric, host string, slots [
 			if src.Status == nil {
 				continue
 			}
-			ch <- clkMRSOffset.mustNewConstMetric(src.Status.Offset, host, slot.Name,
-				src.Status.ID.Type, strconv.Itoa(src.Status.ID.Instance))
+			labels := []string{host, slot.Name, src.Status.ID.Type, strconv.Itoa(src.Status.ID.Instance)}
+			ch <- clkMRSOffset.mustNewConstMetric(src.Status.Offset, labels...)
+			if priority, ok := src.Priority(); ok {
+				ch <- clkMRSPriority.mustNewConstMetric(float64(priority), labels...)
+			}
 		}
 	})
 }

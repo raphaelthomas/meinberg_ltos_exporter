@@ -105,6 +105,30 @@ func TestSlotModule_GNSSReceiver(t *testing.T) {
 	}
 }
 
+func TestMRSSource_Priority(t *testing.T) {
+	tests := []struct {
+		objectID string
+		want     int
+		ok       bool
+	}{
+		{"priority0", 0, true},
+		{"priority12", 12, true},
+		{"priority", 0, false},
+		{"priorityX", 0, false},
+		{"source0", 0, false},
+		{"", 0, false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.objectID, func(t *testing.T) {
+			got, ok := MRSSource{ObjectID: tt.objectID}.Priority()
+			if got != tt.want || ok != tt.ok {
+				t.Errorf("Priority() = (%d, %v), want (%d, %v)", got, ok, tt.want, tt.ok)
+			}
+		})
+	}
+}
+
 func TestSlotModule_GNSSAntenna(t *testing.T) {
 	tests := []struct {
 		name         string

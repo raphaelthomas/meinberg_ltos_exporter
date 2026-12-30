@@ -3,6 +3,7 @@ package models
 import (
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -153,7 +154,22 @@ type Receiver struct {
 }
 
 type MRSSource struct {
-	Status *MRSStatus `json:"status,omitempty"`
+	ObjectID string     `json:"object-id"`
+	Status   *MRSStatus `json:"status,omitempty"`
+}
+
+// Priority returns the source's priority, which the API only reports as part
+// of the object ID (e.g. "priority0").
+func (s MRSSource) Priority() (int, bool) {
+	n, ok := strings.CutPrefix(s.ObjectID, "priority")
+	if !ok {
+		return 0, false
+	}
+	p, err := strconv.Atoi(n)
+	if err != nil {
+		return 0, false
+	}
+	return p, true
 }
 
 type MRSStatus struct {
