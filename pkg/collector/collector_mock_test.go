@@ -441,9 +441,10 @@ func TestCollect_MRS(t *testing.T) {
 					Slots: []models.Slot{
 						{Type: models.SlotTypeClock, Name: "clk1", Module: &models.SlotModule{
 							MRS: []models.MRSSource{
-								{Status: &models.MRSStatus{Offset: 1e-09, ID: models.MRSSourceID{Type: "gps"}}},
-								{Status: &models.MRSStatus{Offset: -2e-06, ID: models.MRSSourceID{Type: "ntp", Instance: 1}}},
-								{},
+								{ObjectID: "priority0", Status: &models.MRSStatus{Offset: 1e-09, ID: models.MRSSourceID{Type: "gps"}}},
+								{ObjectID: "priority1", Status: &models.MRSStatus{Offset: -2e-06, ID: models.MRSSourceID{Type: "ntp", Instance: 1}}},
+								{Status: &models.MRSStatus{ID: models.MRSSourceID{Type: "osc"}}},
+								{ObjectID: "priority3"},
 							},
 						}},
 					},
@@ -454,12 +455,20 @@ func TestCollect_MRS(t *testing.T) {
 	c := collector.NewCollector(allEnabledConfig(), mock, slog.New(slog.DiscardHandler))
 	metrics := collectMetrics(t, c)
 
-	want := []string{
-		`meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="clock1",instance="0",source="gps"} 1e-09`,
-		`meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="clock1",instance="1",source="ntp"} -2e-06`,
-	}
-	if got := metrics["meinberg_ltos_clock_mrs_offset_seconds"]; !slices.Equal(got, want) {
-		t.Errorf("clock_mrs_offset_seconds = %v, want %v", got, want)
+	for name, want := range map[string][]string{
+		"meinberg_ltos_clock_mrs_offset_seconds": {
+			`meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="clock1",instance="0",source="gps"} 1e-09`,
+			`meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="clock1",instance="0",source="osc"} 0`,
+			`meinberg_ltos_clock_mrs_offset_seconds{clock_id="clk1",host="clock1",instance="1",source="ntp"} -2e-06`,
+		},
+		"meinberg_ltos_clock_mrs_priority": {
+			`meinberg_ltos_clock_mrs_priority{clock_id="clk1",host="clock1",instance="0",source="gps"} 0`,
+			`meinberg_ltos_clock_mrs_priority{clock_id="clk1",host="clock1",instance="1",source="ntp"} 1`,
+		},
+	} {
+		if got := metrics[name]; !slices.Equal(got, want) {
+			t.Errorf("%s = %v, want %v", name, got, want)
+		}
 	}
 }
 
