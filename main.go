@@ -30,6 +30,8 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	versioncollector "github.com/prometheus/client_golang/prometheus/collectors/version"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"github.com/prometheus/common/promslog"
+	promslogflag "github.com/prometheus/common/promslog/flag"
 	"github.com/raphaelthomas/meinberg_ltos_exporter/pkg/buildinfo"
 	"github.com/raphaelthomas/meinberg_ltos_exporter/pkg/collector"
 	"github.com/raphaelthomas/meinberg_ltos_exporter/pkg/ltosapi"
@@ -40,7 +42,7 @@ type Config struct {
 	ListenAddress   string
 	MetricsPath     string
 	Target          string
-	LogLevel        slog.Level
+	Log             *promslog.Config
 	AuthBasicUser   string
 	AuthBasicPass   string
 	IgnoreSSLVerify bool
@@ -53,7 +55,7 @@ func parseFlags() *Config {
 	app.Version(buildinfo.Version)
 	app.HelpFlag.Short('h')
 
-	cfg := &Config{}
+	cfg := &Config{Log: &promslog.Config{}}
 
 	const envPrefix = "MEINBERG_LTOS_EXPORTER_"
 
@@ -90,10 +92,9 @@ func parseFlags() *Config {
 		Envar(envPrefix + "IGNORE_SSL_VERIFY").
 		BoolVar(&cfg.IgnoreSSLVerify)
 
-	logLevelFlag := app.Flag("log.level", "Log level (debug, info, warn, error)").
-		Default("info").
-		Envar(envPrefix+"LOG_LEVEL").
-		Enum("debug", "info", "warn", "error")
+	promslogflag.AddFlags(app, cfg.Log)
+	app.GetFlag(promslogflag.LevelFlagName).Envar(envPrefix + "LOG_LEVEL")
+	app.GetFlag(promslogflag.FormatFlagName).Envar(envPrefix + "LOG_FORMAT")
 
 	app.Flag("collector.system", "Enable system collector.").
 		Default("true").
@@ -147,17 +148,13 @@ func parseFlags() *Config {
 
 	kingpin.MustParse(app.Parse(os.Args[1:]))
 
-	_ = cfg.LogLevel.UnmarshalText([]byte(*logLevelFlag))
-
 	return cfg
 }
 
 func main() {
 	cfg := parseFlags()
 
-	logLevel := &slog.LevelVar{}
-	logLevel.Set(cfg.LogLevel)
-	logger := slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{Level: logLevel}))
+	logger := promslog.New(cfg.Log)
 
 	client, err := ltosapi.NewClient(cfg.Target, cfg.AuthBasicUser, cfg.AuthBasicPass, cfg.IgnoreSSLVerify)
 	if err != nil {
